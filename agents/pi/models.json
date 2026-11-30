@@ -1,0 +1,45 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "lab": {
+      "baseUrl": "http://zaphod.tail740235.ts.net:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "$ZAPHOD_KEY",
+      "models": [
+        {
+          "id": "marvin/big",
+          "name": "marvin/big: Qwen3.8-Flash-Next, marvin, 192K",
+          "reasoning": true,
+          "contextWindow": 196608,
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "high": "xhigh"
+          }
+        },
+        {
+          "id": "coder",
+          "name": "coder: Qwen3.8-27B, zaphod card 1, 128K",
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "high": "xhigh"
+          }
+        },
+        {
+          "id": "coder-2",
+          "name": "coder-2: DaisyRose-27B, zaphod card 2, 128K",
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "high": "xhigh"
+          }
+        }
+      ]
+    }
+  }
+}
