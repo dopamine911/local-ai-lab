@@ -141,6 +141,11 @@ models:
     cmdStop: /engines/lab-engine stop inkling
     checkEndpoint: /health
     unloadTimeout: 90   # its stop timeout is 30 s (engines/zaphod.json)
+  daisy:
+    name: "DaisyRose-27B (RL-tuned Qwen3.8-27B), card 2, 128K (test)"
+    description: "RadixArk DaisyRose-27B Q4_K_XL: coder-2's line with only the file changed (plans/daisyrose-timeline.md, #68). Test only. Swaps with coder-2."
+    # Same architecture as coder; MTP draft is the base model's head (DaisyRose kept it unchanged).
+    cmd: ${server} --device Vulkan0 -m /models/daisyrose/DaisyRose-27B-Q4_K_XL.gguf -c 131072 -np 1 -ctk q8_0 -ctv q8_0 ${qwen-sampling} ${mtp}
 profiles:
   image-mode:
     description: "Card 2 lent to ComfyUI (hub/image-mode on): coder-2 answered by coder; other card-2 chat models off"
@@ -156,6 +161,7 @@ profiles:
       gpt-oss: ~           # uses card 2
       coder-radiance: ~    # uses card 2
       inkling: ~           # card 2
+      daisy: ~             # card 2
   training:
     # lab training-mode on|off|status. A training harness checks GET /api/profiles for active == "training".
     description: "Both cards lent to model training (lab training-mode on); search and speech helpers stay"
@@ -176,6 +182,7 @@ profiles:
       gpt-oss: ~
       coder-radiance: ~
       inkling: ~
+      daisy: ~
       test-http: ~
 routing:
   router:
@@ -184,13 +191,13 @@ routing:
       matrix:
         sets:
           helpers: "embed & rerank & stt & stt-whisper & tts"   # small models that stay loaded next to everything below
-          one_per_card: "+helpers & (coder | coder-tb) & (coder-2 | flint | north | ornith | chat | chat-teacher | chat-teacher-26b | inkling)"
+          one_per_card: "+helpers & (coder | coder-tb) & (coder-2 | flint | north | ornith | chat | chat-teacher | chat-teacher-26b | inkling | daisy)"
           voice: "+helpers & (coder | coder-tb) & coder-2 & tts-qwen"   # Qwen-TTS only fits next to coder-2
           both_cards: "coder-long"
           gpt_oss: "gpt-oss"   # both cards + RAM; runs alone, helpers unload (Daniel 2026-11-09)
           radiance: "coder-radiance"   # Radiance on both cards; runs alone, helpers unload (test, 2026-11-17)
           launcher_test: "+helpers & test-http"   # no GPU
-          teachers: "+helpers & (chat-teacher-c1 | chat-teacher-26b-c1) & (coder-2 | flint | north | ornith | chat | chat-teacher | chat-teacher-26b | inkling)"   # card 1 teacher instead of coder
+          teachers: "+helpers & (chat-teacher-c1 | chat-teacher-26b-c1) & (coder-2 | flint | north | ornith | chat | chat-teacher | chat-teacher-26b | inkling | daisy)"   # card 1 teacher instead of coder
 hooks:
   on_startup:
     preload: [coder, coder-2, embed, rerank, stt, stt-whisper, tts]
