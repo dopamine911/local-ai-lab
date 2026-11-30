@@ -1,0 +1,31 @@
+{
+ "model": "coder-2",
+ "base_url": "http://127.0.0.1:8080/v1/chat/completions",
+ "rows": [
+  {
+   "depth_k": 32,
+   "prompt_tokens": 30348,
+   "ttft_s": 31.8,
+   "reading_tps": 955.7,
+   "tokens_out": 200,
+   "writing_tps": 50.2
+  },
+  {
+   "depth_k": 56,
+   "prompt_tokens": 53665,
+   "ttft_s": 61.3,
+   "reading_tps": 874.7,
+   "tokens_out": 148,
+   "writing_tps": 47.3
+  },
+  {
+   "depth_k": 120,
+   "prompt_tokens": 115283,
+   "ttft_s": 162.7,
+   "reading_tps": 708.5,
+   "tokens_out": 200,
+   "writing_tps": 38.4
+  }
+ ],
+ "note": "32K row re-run with the model already loaded (09:18/09:19): the first 32K request loaded the model and depth.py counted llama-swap's loading message as the first token (0.0 s, 4.7 tok/s). 56K/120K rows (09:13-09:18) copied from the run's console log: the re-run wrote over this file (same minute in the name)."
+}

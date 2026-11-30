@@ -1,0 +1,31 @@
+{
+ "model": "daisy",
+ "base_url": "http://127.0.0.1:8080/v1/chat/completions",
+ "rows": [
+  {
+   "depth_k": 32,
+   "prompt_tokens": 30351,
+   "ttft_s": 31.6,
+   "reading_tps": 960.1,
+   "tokens_out": 200,
+   "writing_tps": 49.6
+  },
+  {
+   "depth_k": 56,
+   "prompt_tokens": 53667,
+   "ttft_s": 60.9,
+   "reading_tps": 881.6,
+   "tokens_out": 171,
+   "writing_tps": 47.1
+  },
+  {
+   "depth_k": 120,
+   "prompt_tokens": 115283,
+   "ttft_s": 162.0,
+   "reading_tps": 711.4,
+   "tokens_out": 200,
+   "writing_tps": 38.2
+  }
+ ],
+ "note": "32K row re-run with the model already loaded (09:18/09:19): the first 32K request loaded the model and depth.py counted llama-swap's loading message as the first token (0.0 s, 4.7 tok/s)."
+}
