@@ -1,0 +1,115 @@
+{
+ "model": "daisy",
+ "base_url": "http://127.0.0.1:8080/v1/chat/completions",
+ "rounds": [
+  {
+   "round": 1,
+   "codeword_a": "ALPHA-9A1EBD98",
+   "codeword_b": "BRAVO-73ED3CC3",
+   "a1": {
+    "ttft_s": 11.91,
+    "answer": "ALPHA-9A1EBD98",
+    "prompt_tokens": 12119,
+    "cached_tokens": 0,
+    "prompt_n": 12119,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 13.31,
+    "answer": "BRAVO-73ED3CC3",
+    "prompt_tokens": 13702,
+    "cached_tokens": 0,
+    "prompt_n": 13702,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 11.93,
+    "answer": "ALPHA-9A1EBD98",
+    "prompt_tokens": 12157,
+    "cached_tokens": 0,
+    "prompt_n": 12157,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 2,
+   "codeword_a": "ALPHA-BBA7917B",
+   "codeword_b": "BRAVO-77CA2AB9",
+   "a1": {
+    "ttft_s": 11.8,
+    "answer": "ALPHA-BBA7917B",
+    "prompt_tokens": 12118,
+    "cached_tokens": 0,
+    "prompt_n": 12118,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 13.46,
+    "answer": "BRAVO-77CA2AB9",
+    "prompt_tokens": 13702,
+    "cached_tokens": 0,
+    "prompt_n": 13702,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 12.03,
+    "answer": "ALPHA-BBA7917B",
+    "prompt_tokens": 12155,
+    "cached_tokens": 0,
+    "prompt_n": 12155,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 3,
+   "codeword_a": "ALPHA-300B3C66",
+   "codeword_b": "BRAVO-04537B17",
+   "a1": {
+    "ttft_s": 11.87,
+    "answer": "ALPHA-300B3C66",
+    "prompt_tokens": 12120,
+    "cached_tokens": 0,
+    "prompt_n": 12120,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 13.52,
+    "answer": "BRAVO-04537B17",
+    "prompt_tokens": 13704,
+    "cached_tokens": 0,
+    "prompt_n": 13704,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 12.08,
+    "answer": "ALPHA-300B3C66",
+    "prompt_tokens": 12159,
+    "cached_tokens": 0,
+    "prompt_n": 12159,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   }
+  }
+ ],
+ "leaks": 0,
+ "median_ttft_a_again_s": 12.03,
+ "median_ttft_a_s": 11.87,
+ "median_prompt_read_a_again": 12157
+}
