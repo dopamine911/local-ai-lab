@@ -41,6 +41,7 @@ Model: MODEL=coder-tb by default (QUANT and PROFILE describe it in the results):
   TARGET=marvin-halogen lab tbench full "halogen" (Halogen Flash on marvin, launcher engine big-halogen; marvin idle)
   TARGET=marvin-strix lab tbench full "strix"     (strix-llama.cpp fork on marvin, launcher engine big-strix; marvin idle)
   TARGET=inkling lab tbench full "inkling"       (Inkling 2 Mini on zaphod card 2, launcher engine inkling, official llama.cpp image)
+  TARGET=daisy lab tbench full "daisyrose"       (DaisyRose-27B on zaphod card 2: coder-2's line, other file)
   RERUN=1 TARGET=marvin lab tbench full "again"   (same model and profile again: without RERUN=1 the suite skips it)
 `
 
@@ -109,6 +110,12 @@ func tbFromEnv() tbSettings {
 		or(&s.Profile, "llamacpp-b12648-128k-f16-np1-medium")
 		or(&s.Context, "131072")
 		s.Engine = "llama.cpp-b12648" // the official image, not our pinned build; key: zaphod's (default)
+	case "daisy": // DaisyRose-27B on zaphod card 2, coder-2's line with only the file changed (plans/daisyrose-timeline.md)
+		or(&s.Model, "daisy")
+		or(&s.ModelName, "DaisyRose-27B")
+		or(&s.Quant, "Q4_K_XL")
+		or(&s.Profile, "mtp2-128k-kvq8-medium")
+		or(&s.Context, "131072")
 	case "marvin-fork": // our UnbiasedStrata gfx1151 build on marvin, started with fork.sh start
 		or(&s.Model, "big-fork")
 		or(&s.ModelName, "Qwen3.8-Flash-Next")
