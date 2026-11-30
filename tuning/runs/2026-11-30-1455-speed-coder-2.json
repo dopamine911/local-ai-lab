@@ -1,0 +1,60 @@
+{
+ "model": "coder-2",
+ "base_url": "http://127.0.0.1:8080/v1",
+ "short": [
+  {
+   "writing_tps": 56.2,
+   "tokens": 400,
+   "ttft_s": 0.29,
+   "server_reported_tps": 56.27615201443942
+  },
+  {
+   "writing_tps": 56.5,
+   "tokens": 400,
+   "ttft_s": 0.18,
+   "server_reported_tps": 56.60375752482408
+  },
+  {
+   "writing_tps": 56.4,
+   "tokens": 400,
+   "ttft_s": 0.18,
+   "server_reported_tps": 56.467031886182845
+  }
+ ],
+ "long": [
+  {
+   "prompt_tokens": 32499,
+   "reading_tps": 963.7,
+   "ttft_s": 33.7,
+   "server_reported_tps": 965.8462684436249
+  },
+  {
+   "prompt_tokens": 32498,
+   "reading_tps": 956.2,
+   "ttft_s": 34.0,
+   "server_reported_tps": 958.2491680779597
+  },
+  {
+   "prompt_tokens": 32499,
+   "reading_tps": 952.8,
+   "ttft_s": 34.1,
+   "server_reported_tps": 954.8819385839822
+  }
+ ],
+ "speed_write_tps": 56.4,
+ "speed_read_32k_tps": 956.2,
+ "speed_ttft_32k_s": 34.0,
+ "prompt_files": [
+  "argparse.py",
+  "inspect.py",
+  "typing.py",
+  "dataclasses.py",
+  "pathlib/__init__.py",
+  "subprocess.py",
+  "tarfile.py",
+  "zipfile/__init__.py",
+  "logging/__init__.py",
+  "json/decoder.py"
+ ],
+ "python_stdlib": "/usr/lib/python3.14"
+}

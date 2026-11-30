@@ -38,3 +38,5 @@ StillDeadcode/qwen3.8-27b-iq8r-dflash c127a34140e4cbc5c7c1a1925810f323b3f10920 q
 # Inkling 2 Mini test (plans/inkling-timeline.md, #67): unsloth's mainline-llama.cpp layout (the .gguf_file name is theirs; saved as .gguf), needs llama.cpp with #32704
 unsloth/Inkling-2-Mini-GGUF ae9327c5fbc7333116ba32eee78bb5d2bbefae4f Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file inkling/Inkling-2-Mini-UD-Q4_K_XL.gguf 17629760736 e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3
 unsloth/Inkling-2-Mini-GGUF ae9327c5fbc7333116ba32eee78bb5d2bbefae4f mmproj-F16.gguf inkling/mmproj-F16.gguf 639348160 3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f
+# DaisyRose-27B test (#68, plans/daisyrose-timeline.md): RadixArk's own Q4_K_XL (Unsloth's Qwen3.8-27B layout, own imatrix); MTP draft = mtp-Qwen3.8-27B-Q4_0.gguf above
+RadixArk/DaisyRose-27B-GGUF 2d4e6ad913f39b085e4eb5a60a32718399b8cb8e DaisyRose-27B-Q4_K_XL.gguf daisyrose/DaisyRose-27B-Q4_K_XL.gguf 17685947872 80552cc72c462a6edafcd3a1a9c2a39ad3350b87df5066b7e23969a6c6f59073
