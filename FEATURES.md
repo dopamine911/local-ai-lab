@@ -24,7 +24,7 @@ not here.
 | Feature | Status | Details |
 | --- | --- | --- |
 | llama-swap on zaphod: one OpenAI-compatible API for all models, loads and swaps them on demand, per-card routing | working | [zaphod/llama-swap/config/config.yaml](zaphod/llama-swap/config/config.yaml), [README.md](README.md) |
-| Coding models `coder` (card 1) and `coder-2` (card 2): Qwen3.8-27B with MTP speculative decoding (speeds: `lab speed`, [tuning/results.md](tuning/results.md#current-numbers)) | working | [tuning/results.md](tuning/results.md#current-numbers) |
+| Coding models `coder` (card 1, Qwen3.8-27B) and `coder-2` (card 2, DaisyRose-27B since 2026-11-30, #68): MTP speculative decoding (speeds: `lab speed`, [tuning/results.md](tuning/results.md#current-numbers)) | working | [tuning/results.md](tuning/results.md#current-numbers) |
 | `ornith` (best tool use so far, vision), `chat` (Gemma 4 31B, vision), `chat-teacher` (same Gemma, 4 short parallel slots, thinking off), `north`, `flint` (on hold), `coder-tb` (256K, benchmarks), `coder-long` (both cards) | working | [CLAUDE.md](CLAUDE.md) |
 | Vision: send screenshots to `ornith` or `chat` | working | [plans/more-models.md](plans/more-models.md) |
 | Document search models: `embed` (Qwen3-Embedding-4B) + `rerank` (Qwen3-Reranker), always loaded on card 1 | working | [plans/more-models.md](plans/more-models.md) |
