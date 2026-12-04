@@ -1,0 +1,10 @@
+{
+  "name": "big-loom",
+  "model": {"path": "/models/pkg/model.json", "preset": "vision-mtp"},
+  "definition": {
+    "kind": "text",
+    "max_tokens": 32768,
+    "prefix_cache_capacity": 0,
+    "session_cache_capacity": 0
+  }
+}
