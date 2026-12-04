@@ -12,26 +12,10 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp --tmpfs /tmp -v /srv/models/
   "huggingface:loom-fun/unsloth-Qwen3.8-Flash-Next-loom:vision-mtp@$REV" \
   --origin=quantized=/models/src/quantized --origin=checkpoint=/models/src/checkpoint \
   --output=/models/pkg --no-input
-# Default reasoning as big (plans/loom-timeline.md, 2026-12-04): the package's chat program advertises effort "none"
-# as its default (text_chat_reasoning_v2: none=0, low=2, medium=3, xhigh=5), so with no reasoning_effort in the
-# request it does not think; its card says thinking is on. big thinks at medium by default and our tests send no
-# effort: set the default to medium (3) in our copy. Programs are editable by design (the lock covers weights and
-# tokenizer only); llm_config.json's loom_thinking_default had no effect (tested). Sampling defaults: big-loom.json.
-F=/srv/models/loom/pkg/program/shared/program/text/qwen3_8/chat.loom
-python3 -I - "$F" <<'PY'
-import re, sys
-p = sys.argv[1]; s = open(p).read()
-fn = s.index("func.def public @text_chat_reasoning_v2()")
-body_end = s.index("func.return", fn)
-old = "  %default = scalar.constant 0 : i32\n"
-i = s.find(old, fn, body_end)
-if i < 0:
-    assert "  %default = scalar.constant 3 : i32\n" in s[fn:body_end], "text_chat_reasoning_v2 changed upstream: check by hand"
-    print("chat.loom: default effort already medium")
-else:
-    s = s[:i] + "  %default = scalar.constant 3 : i32\n" + s[i + len(old):]
-    open(p, "w").write(s); print("chat.loom: default effort none -> medium")
-PY
+# Reasoning default: the package's chat program defaults to effort "none" (no thinking; its card says on). big thinks at
+# medium by default, so marvin's llama-swap adds reasoning_effort medium when a request has none (big-loom filters,
+# set-if-undefined). Tested 2026-12-04 and not used: llm_config.json loom_thinking_default, and the advertised default in
+# chat.loom text_chat_reasoning_v2: neither changes an empty request. Package files stay as published.
 # loom-fetch writes some files as 600; the engine runs as nobody (engines/marvin.json): make the package readable.
 chmod -R a+rX /srv/models/loom/pkg
 ls -la /srv/models/loom/pkg

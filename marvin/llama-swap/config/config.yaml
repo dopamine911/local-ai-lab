@@ -91,6 +91,10 @@ models:
     cmd: /engines/lab-engine run big-loom
     cmdStop: /engines/lab-engine stop big-loom
     checkEndpoint: /ready
+    filters:
+      setParams:
+        # The package defaults to no thinking; big thinks at medium. "?" = only when the request sets no effort.
+        reasoning_effort?: medium
     unloadTimeout: 180   # its stop timeout is 60 s (engines/marvin.json)
 
 profiles:
