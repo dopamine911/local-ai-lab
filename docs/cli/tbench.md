@@ -23,6 +23,7 @@ Model: MODEL=coder-tb by default (QUANT and PROFILE describe it in the results):
   TARGET=marvin-strix lab tbench full "strix"     (strix-llama.cpp fork on marvin, launcher engine big-strix; marvin idle)
   TARGET=inkling lab tbench full "inkling"       (Inkling 2 Mini on zaphod card 2, launcher engine inkling, official llama.cpp image)
   TARGET=daisy lab tbench full "daisyrose"       (DaisyRose-27B on zaphod card 2: coder-2's line, other file)
+  TARGET=qwen4 lab tbench full "qwen4"           (Qwen4-35B-A3B on zaphod card 2, launcher engine qwen4, official llama.cpp image v1.1.1)
   RERUN=1 TARGET=marvin lab tbench full "again"   (same model and profile again: without RERUN=1 the suite skips it)
 
 With a skill: SKILL=instructions/the-craft@3c329d0.md lab tbench smoke "the-craft"

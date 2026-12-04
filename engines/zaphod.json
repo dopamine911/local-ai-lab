@@ -92,6 +92,64 @@
         "medium"
       ],
       "stop_timeout": 30
+    },
+    "qwen4": {
+      "_comment": "Qwen4-35B-A3B (Qwen, Apache 2.0) on the official llama.cpp Vulkan server image v1.1.1, for plans/qwen4-timeline.md (#70). Test only: our pinned llama.cpp does not know the model (needs #33626, b12969). Card 2 only (renderD129 = PCI 0b:00.0, so Vulkan0 inside). Image Mesa 26.2.4 (ours 26.0.8). Settings as zaphod's ${server} macro (incl. the #27148 cache switches), GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM (CLAUDE.md: do not undo), ${mtp} draft 2, 128K as coder-2. Sampling from the model card; reasoning effort high (Qwen4 has no medium).",
+      "image": "ghcr.io/ggml-org/llama.cpp:server-vulkan-v1.1.1@sha256:ad33cc91a3d9b43b2dcc15beeab85801dfcba30520bd4666133aad5bc0f1cea3",
+      "devices": [
+        "/dev/dri/renderD129"
+      ],
+      "groups": [
+        44,
+        991
+      ],
+      "user": "65534:65534",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "env": {
+        "GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM": "1"
+      },
+      "volumes": [
+        "/srv/models/qwen4:/models:ro"
+      ],
+      "args": [
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8080",
+        "-ngl",
+        "999",
+        "-fa",
+        "on",
+        "--cache-ram",
+        "0",
+        "--no-cache-idle-slots",
+        "-m",
+        "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "--model-draft",
+        "/models/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-n-max",
+        "2",
+        "-c",
+        "131072",
+        "-np",
+        "1",
+        "--temp",
+        "1.0",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "20",
+        "--min-p",
+        "0.0",
+        "--reasoning-effort",
+        "high"
+      ],
+      "stop_timeout": 30
     }
   }
 }

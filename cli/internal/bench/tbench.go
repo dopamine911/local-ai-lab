@@ -42,6 +42,7 @@ Model: MODEL=coder-tb by default (QUANT and PROFILE describe it in the results):
   TARGET=marvin-strix lab tbench full "strix"     (strix-llama.cpp fork on marvin, launcher engine big-strix; marvin idle)
   TARGET=inkling lab tbench full "inkling"       (Inkling 2 Mini on zaphod card 2, launcher engine inkling, official llama.cpp image)
   TARGET=daisy lab tbench full "daisyrose"       (DaisyRose-27B on zaphod card 2: coder-2's line, other file)
+  TARGET=qwen4 lab tbench full "qwen4"           (Qwen4-35B-A3B on zaphod card 2, launcher engine qwen4, official llama.cpp image v1.1.1)
   RERUN=1 TARGET=marvin lab tbench full "again"   (same model and profile again: without RERUN=1 the suite skips it)
 `
 
@@ -116,6 +117,13 @@ func tbFromEnv() tbSettings {
 		or(&s.Quant, "Q4_K_XL")
 		or(&s.Profile, "mtp2-128k-kvq8-medium")
 		or(&s.Context, "131072")
+	case "qwen4": // Qwen4-35B-A3B on zaphod card 2 (launcher engine qwen4, official llama.cpp image v1.1.1; plans/qwen4-timeline.md)
+		or(&s.Model, "qwen4")
+		or(&s.ModelName, "Qwen4-35B-A3B")
+		or(&s.Quant, "UD-Q4_K_XL")
+		or(&s.Profile, "llamacpp-v1.1.1-mtp2-128k-f16-np1-high")
+		or(&s.Context, "131072")
+		s.Engine = "llama.cpp-b12977" // the official image v1.1.1, not our pinned build; key: zaphod's (default)
 	case "marvin-fork": // our UnbiasedStrata gfx1151 build on marvin, started with fork.sh start
 		or(&s.Model, "big-fork")
 		or(&s.ModelName, "Qwen3.8-Flash-Next")
