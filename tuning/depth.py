@@ -11,6 +11,10 @@ from pathlib import Path
 
 URL = os.environ.get("BASE_URL", "http://127.0.0.1:8080/v1") + "/chat/completions"
 KEY = os.environ["API_KEY"]
+# ACCEPT_ENCODING (optional, e.g. "gzip, deflate"): Python sends "Accept-Encoding: identity"; llama-swap v272 empties
+# it and Go then adds its own, so the engine gets two Accept-Encoding lines; AMD Loom drops such a request (#71).
+HEADERS = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+if os.environ.get("ACCEPT_ENCODING"): HEADERS["Accept-Encoding"] = os.environ["ACCEPT_ENCODING"]
 MODEL = sys.argv[1] if len(sys.argv) > 1 else "big"
 DEPTHS = [int(x) for x in sys.argv[2:]] or [32, 64, 128]
 CHARS_PER_TOKEN = 3.6  # measured 2026-11-17 on this text with big's tokenizer (lab speed's smaller file set: 4.6)
@@ -29,7 +33,7 @@ def ask(content, max_tokens=200):
     body = {"model": MODEL, "messages": [{"role": "user", "content": content}], "max_tokens": max_tokens,
             "temperature": 0, "seed": 1, "stream": True, "stream_options": {"include_usage": True}}
     req = urllib.request.Request(URL, json.dumps(body).encode(),
-                                 {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+                                 HEADERS)
     t0 = time.time(); first = None; usage = {}; chunks = 0
     with urllib.request.urlopen(req, timeout=3600) as r:
         for line in r:
