@@ -1,0 +1,30 @@
+{
+ "model": "qwen4",
+ "base_url": "http://127.0.0.1:8080/v1/chat/completions",
+ "rows": [
+  {
+   "depth_k": 32,
+   "prompt_tokens": 30359,
+   "ttft_s": 12.9,
+   "reading_tps": 2344.8,
+   "tokens_out": 200,
+   "writing_tps": 74.0
+  },
+  {
+   "depth_k": 56,
+   "prompt_tokens": 53676,
+   "ttft_s": 23.8,
+   "reading_tps": 2250.6,
+   "tokens_out": 200,
+   "writing_tps": 76.8
+  },
+  {
+   "depth_k": 120,
+   "prompt_tokens": 115295,
+   "ttft_s": 61.4,
+   "reading_tps": 1878.7,
+   "tokens_out": 160,
+   "writing_tps": 71.5
+  }
+ ]
+}
