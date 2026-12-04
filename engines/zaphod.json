@@ -94,7 +94,7 @@
       "stop_timeout": 30
     },
     "qwen4": {
-      "_comment": "Qwen4-35B-A3B (Qwen, Apache 2.0) on the official llama.cpp Vulkan server image v1.1.1, for plans/qwen4-timeline.md (#70). Test only: our pinned llama.cpp does not know the model (needs #33626, b12969). Card 2 only (renderD129 = PCI 0b:00.0, so Vulkan0 inside). Image Mesa 26.2.4 (ours 26.0.8). Settings as zaphod's ${server} macro (incl. the #27148 cache switches), GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM (CLAUDE.md: do not undo), ${mtp} draft 2, 128K q8_0 KV as coder-2 (f16 left card 2 385 MiB free with speech loaded, 2026-12-04). Sampling from the model card; reasoning effort xhigh since 2026-12-04 10:20 (high: tool use 89/90/89; Qwen4 has no medium).",
+      "_comment": "Qwen4-35B-A3B (Qwen, Apache 2.0) on the official llama.cpp Vulkan server image v1.1.1, for plans/qwen4-timeline.md (#70). Test only: our pinned llama.cpp does not know the model (needs #33626, b12969). Card 2 only (renderD129 = PCI 0b:00.0, so Vulkan0 inside). Image Mesa 26.2.4 (ours 26.0.8). Settings as zaphod's ${server} macro (incl. the #27148 cache switches), GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM (CLAUDE.md: do not undo), ${mtp} draft 2, 128K q8_0 KV as coder-2 (f16 left card 2 385 MiB free with speech loaded, 2026-12-04). Sampling from the model card; reasoning effort high (Qwen4 has no medium; xhigh tested 2026-12-04: tool use 90/88/91 vs high 89/90/89 at 1.8x the tokens, so not used).",
       "image": "ghcr.io/ggml-org/llama.cpp:server-vulkan-v1.1.1@sha256:ad33cc91a3d9b43b2dcc15beeab85801dfcba30520bd4666133aad5bc0f1cea3",
       "devices": [
         "/dev/dri/renderD129"
@@ -151,7 +151,7 @@
         "--min-p",
         "0.0",
         "--reasoning-effort",
-        "xhigh"
+        "high"
       ],
       "stop_timeout": 30
     }
