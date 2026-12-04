@@ -84,6 +84,15 @@ models:
     checkEndpoint: /health
     unloadTimeout: 90
 
+  big-loom:
+    name: "Qwen3.8-Flash-Next on AMD Loom (marvin, test)"
+    description: "big's model (UD-Q4_K_XL) on AMD Loom hrx-loom 0.3.0, loom-fun package (launcher engine; plans/loom-timeline.md, #71). Test only. Swaps with big."
+    proxy: http://lab-engine-big-loom:8080
+    cmd: /engines/lab-engine run big-loom
+    cmdStop: /engines/lab-engine stop big-loom
+    checkEndpoint: /ready
+    unloadTimeout: 180   # its stop timeout is 60 s (engines/marvin.json)
+
 profiles:
   training:
     # lab training-mode on|off|status (run on zaphod). A training harness checks GET /api/profiles for active == "training".
@@ -95,6 +104,7 @@ profiles:
       test-http: ~
       big-halogen: ~
       big-strix: ~
+      big-loom: ~
 hooks:
   on_startup:
     preload: [big]

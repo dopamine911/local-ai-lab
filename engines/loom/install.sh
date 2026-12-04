@@ -12,4 +12,6 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp --tmpfs /tmp -v /srv/models/
   "huggingface:loom-fun/unsloth-Qwen3.8-Flash-Next-loom:vision-mtp@$REV" \
   --origin=quantized=/models/src/quantized --origin=checkpoint=/models/src/checkpoint \
   --output=/models/pkg --no-input
+# loom-fetch writes some files as 600; the engine runs as nobody (engines/marvin.json): make the package readable.
+chmod -R a+rX /srv/models/loom/pkg
 ls -la /srv/models/loom/pkg
