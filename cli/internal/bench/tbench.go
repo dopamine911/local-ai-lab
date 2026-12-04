@@ -121,7 +121,7 @@ func tbFromEnv() tbSettings {
 		or(&s.Model, "qwen4")
 		or(&s.ModelName, "Qwen4-35B-A3B")
 		or(&s.Quant, "UD-Q4_K_XL")
-		or(&s.Profile, "llamacpp-v1.1.1-mtp2-128k-f16-np1-high")
+		or(&s.Profile, "llamacpp-v1.1.1-mtp2-128k-kvq8-np1-high")
 		or(&s.Context, "131072")
 		s.Engine = "llama.cpp-b12977" // the official image v1.1.1, not our pinned build; key: zaphod's (default)
 	case "marvin-fork": // our UnbiasedStrata gfx1151 build on marvin, started with fork.sh start
