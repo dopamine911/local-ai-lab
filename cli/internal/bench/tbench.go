@@ -252,7 +252,7 @@ func tbKey(cfg *config.Config, s tbSettings) error {
 			return fmt.Errorf("Strata key from marvin: %v", err)
 		}
 		key = strings.TrimRight(string(b), "\n")
-	case "halogen-flash", "strix-llama.cpp": // marvin's llama-swap key (MARVIN_KEY in marvin's ~/llama-swap/.env)
+	case "halogen-flash", "strix-llama.cpp", "loom": // marvin's llama-swap key (MARVIN_KEY in marvin's ~/llama-swap/.env)
 		b, err := exec.Command("ssh", "marvin", "grep", "^MARVIN_KEY=", "llama-swap/.env").Output()
 		if err != nil {
 			return fmt.Errorf("MARVIN_KEY from marvin: %v", err)
