@@ -40,6 +40,7 @@ Model: MODEL=coder-tb by default (QUANT and PROFILE describe it in the results):
   TARGET=marvin-fork lab tbench full "fork"       (our UnbiasedStrata build on marvin; start it first: fork.sh start)
   TARGET=marvin-halogen lab tbench full "halogen" (Halogen Flash on marvin, launcher engine big-halogen; marvin idle)
   TARGET=marvin-strix lab tbench full "strix"     (strix-llama.cpp fork on marvin, launcher engine big-strix; marvin idle)
+  TARGET=marvin-loom lab tbench full "loom"       (AMD Loom on marvin, launcher engine big-loom; marvin idle)
   TARGET=inkling lab tbench full "inkling"       (Inkling 2 Mini on zaphod card 2, launcher engine inkling, official llama.cpp image)
   TARGET=daisy lab tbench full "daisyrose"       (DaisyRose-27B on zaphod card 2: coder-2's line, other file)
   RERUN=1 TARGET=marvin lab tbench full "again"   (same model and profile again: without RERUN=1 the suite skips it)
@@ -102,6 +103,15 @@ func tbFromEnv() tbSettings {
 		s.Platform, s.PlatformName = "strixhalo", strix
 		or(&s.Context, "131072")
 		s.Endpoint, s.Engine, s.Backend, s.BackendVersion = "http://marvin:8080/v1", "strix-llama.cpp", "vulkan", "mesa-26.0"
+		os.Setenv("MACHINE", "marvin")
+	case "marvin-loom": // AMD Loom on marvin (launcher engine big-loom, loom-fun package; plans/loom-timeline.md), direct to marvin's llama-swap
+		or(&s.Model, "big-loom")
+		or(&s.ModelName, "Qwen3.8-Flash-Next")
+		or(&s.Quant, "UD-Q4_K_XL")
+		or(&s.Profile, "loom0.3.0-mtp3-128k-rows4-medium")
+		s.Platform, s.PlatformName = "strixhalo", strix
+		or(&s.Context, "131072") // the same limit as the other marvin runs (Loom itself allows 262144 per request)
+		s.Endpoint, s.Engine, s.Backend, s.BackendVersion = "http://marvin:8080/v1", "loom", "amdgpu", "hrx-loom-0.3.0"
 		os.Setenv("MACHINE", "marvin")
 	case "inkling": // Inkling 2 Mini on zaphod card 2 (launcher engine inkling, official llama.cpp image; plans/inkling-timeline.md)
 		or(&s.Model, "inkling")
