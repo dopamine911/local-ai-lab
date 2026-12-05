@@ -1,0 +1,115 @@
+{
+ "model": "big-loom",
+ "base_url": "http://marvin:8080/v1/chat/completions",
+ "rounds": [
+  {
+   "round": 1,
+   "codeword_a": "ALPHA-3AA60A89",
+   "codeword_b": "BRAVO-6313118A",
+   "a1": {
+    "ttft_s": 6.79,
+    "answer": "ALPHA-3AA60A89",
+    "prompt_tokens": 12119,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 9.26,
+    "answer": "BRAVO-6313118A",
+    "prompt_tokens": 13704,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 6.86,
+    "answer": "ALPHA-3AA60A89",
+    "prompt_tokens": 12157,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 2,
+   "codeword_a": "ALPHA-0EF292AF",
+   "codeword_b": "BRAVO-B9FC8900",
+   "a1": {
+    "ttft_s": 6.84,
+    "answer": "ALPHA-0EF292AF",
+    "prompt_tokens": 12118,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 7.87,
+    "answer": "BRAVO-B9FC8900",
+    "prompt_tokens": 13702,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 6.84,
+    "answer": "ALPHA-0EF292AF",
+    "prompt_tokens": 12155,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 3,
+   "codeword_a": "ALPHA-F22CF430",
+   "codeword_b": "BRAVO-4B7FC7E8",
+   "a1": {
+    "ttft_s": 6.82,
+    "answer": "ALPHA-F22CF430",
+    "prompt_tokens": 12118,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 7.88,
+    "answer": "BRAVO-4B7FC7E8",
+    "prompt_tokens": 13703,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 6.83,
+    "answer": "ALPHA-F22CF430",
+    "prompt_tokens": 12155,
+    "cached_tokens": 0,
+    "prompt_n": null,
+    "cache_n": null,
+    "own_codeword": true,
+    "leak": false
+   }
+  }
+ ],
+ "leaks": 0,
+ "median_ttft_a_again_s": 6.84,
+ "median_ttft_a_s": 6.82,
+ "median_prompt_read_a_again": 0
+}

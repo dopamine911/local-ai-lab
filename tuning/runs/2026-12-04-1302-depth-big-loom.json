@@ -1,0 +1,30 @@
+{
+ "model": "big-loom",
+ "base_url": "http://marvin:8080/v1/chat/completions",
+ "rows": [
+  {
+   "depth_k": 32,
+   "prompt_tokens": 30349,
+   "ttft_s": 21.2,
+   "reading_tps": 1434.2,
+   "tokens_out": 200,
+   "writing_tps": 45.4
+  },
+  {
+   "depth_k": 56,
+   "prompt_tokens": 53667,
+   "ttft_s": 34.1,
+   "reading_tps": 1574.4,
+   "tokens_out": 162,
+   "writing_tps": 51.4
+  },
+  {
+   "depth_k": 120,
+   "prompt_tokens": 115283,
+   "ttft_s": 74.8,
+   "reading_tps": 1540.7,
+   "tokens_out": 200,
+   "writing_tps": 51.9
+  }
+ ]
+}

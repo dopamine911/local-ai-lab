@@ -19,7 +19,10 @@ import (
 const speedPy = `import json, os, statistics, sysconfig, time, urllib.request, uuid
 from pathlib import Path
 URL, KEY, MODEL = os.environ["BASE_URL"] + "/chat/completions", os.environ["API_KEY"], os.environ["MODEL"]
+# ACCEPT_ENCODING (optional, e.g. "gzip, deflate"): Python sends "Accept-Encoding: identity"; llama-swap v272 empties
+# it and Go then adds its own, so the engine gets two Accept-Encoding lines; AMD Loom drops such a request (#71).
 H = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+if os.environ.get("ACCEPT_ENCODING"): H["Accept-Encoding"] = os.environ["ACCEPT_ENCODING"]
 
 def stream(messages, max_tokens, temperature=0):
     body = {"model": MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temperature, "seed": 1,

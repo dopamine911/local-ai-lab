@@ -155,6 +155,9 @@ the gateway's database; then copy `~/.mcpjungle.conf` from Proton Pass ("MCPJung
    compose mounts `~/.local/state/lab-engined` and joins `lab-engines`). Check:
    `curl -s --unix-socket ~/.local/state/lab-engined/engined.sock http://x/status` → `[]`; `lab setup check` line 6f;
    log `journalctl -u lab-engined`. After changing the allowlist: nothing to restart (read on every request).
+   Locally built engine images (allowlisted by full image ID, not a registry digest): marvin `big-loom` =
+   `docker build -t lab-loom:0.3.0 ~/homelab/engines/loom` on marvin; the rebuilt image ID must match the one in
+   engines/marvin.json (pinned Python image and hashed packages make it the same; if not, update the allowlist).
 
 ## 6. Web pages and outside services (by hand for now; each is a to-do for code)
 

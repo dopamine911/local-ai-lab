@@ -1,0 +1,60 @@
+{
+ "model": "big-loom",
+ "base_url": "http://marvin:8080/v1",
+ "short": [
+  {
+   "writing_tps": 50.1,
+   "tokens": 400,
+   "ttft_s": 0.16,
+   "server_reported_tps": null
+  },
+  {
+   "writing_tps": 50.1,
+   "tokens": 400,
+   "ttft_s": 0.15,
+   "server_reported_tps": null
+  },
+  {
+   "writing_tps": 50.1,
+   "tokens": 400,
+   "ttft_s": 0.15,
+   "server_reported_tps": null
+  }
+ ],
+ "long": [
+  {
+   "prompt_tokens": 32497,
+   "reading_tps": 1398.6,
+   "ttft_s": 23.2,
+   "server_reported_tps": null
+  },
+  {
+   "prompt_tokens": 32501,
+   "reading_tps": 1734.7,
+   "ttft_s": 18.7,
+   "server_reported_tps": null
+  },
+  {
+   "prompt_tokens": 32499,
+   "reading_tps": 1736.2,
+   "ttft_s": 18.7,
+   "server_reported_tps": null
+  }
+ ],
+ "speed_write_tps": 50.1,
+ "speed_read_32k_tps": 1734.7,
+ "speed_ttft_32k_s": 18.7,
+ "prompt_files": [
+  "argparse.py",
+  "inspect.py",
+  "typing.py",
+  "dataclasses.py",
+  "pathlib/__init__.py",
+  "subprocess.py",
+  "tarfile.py",
+  "zipfile/__init__.py",
+  "logging/__init__.py",
+  "json/decoder.py"
+ ],
+ "python_stdlib": "/usr/lib/python3.14"
+}

@@ -2,7 +2,7 @@
 """lab-engined: starts and stops allowlisted engine containers for llama-swap (plans/engines-and-frontend.md, option B).
 
 llama-swap runs in a container and cannot start sibling containers. This small host service can, but only the ones
-named in this machine's allowlist (engines/<machine>.json): image by digest, arguments, devices, read-only mounts.
+named in this machine's allowlist (engines/<machine>.json): image by digest (or a local build by full image ID), arguments, devices, read-only mounts.
 The caller sends a name and nothing else.
 
   lab-engined.py serve          the service (systemd unit engines/lab-engined.service, installed by setup/host.sh
@@ -62,8 +62,10 @@ def load_spec():
 def run_args(name, e):
     """The docker run command for one allowlisted engine. Everything comes from the allowlist, nothing from the caller."""
     image = e["image"]
-    if "@sha256:" not in image:
-        raise ValueError(f"{name}: image must be pinned by digest")
+    # A registry image by digest, or a locally built image by its full image ID (also content-addressed: e.g.
+    # engines/loom, built on the machine; plans/loom-timeline.md).
+    if "@sha256:" not in image and not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
+        raise ValueError(f"{name}: image must be pinned by digest or full local image ID")
     a = ["run", "-d", "--rm", "--init", "--name", PREFIX + name, "--label", f"{LABEL}={name}", "--network", NET,
          "--cap-drop", "ALL", "--security-opt", "no-new-privileges"]
     for d in e.get("devices", []):

@@ -99,6 +99,38 @@
         "3"
       ],
       "stop_timeout": 30
+    },
+    "big-loom": {
+      "_comment": "AMD Loom (hrx-loom 0.3.0, Apache-2.0 WITH LLVM-exception) serving loom-fun/unsloth-Qwen3.8-Flash-Next-loom rev 400d4b0 (MIT; UD-Q4_K_XL, big's model), for plans/loom-timeline.md (#71). Test only. Image built on marvin from engines/loom/Dockerfile (pinned Python image + hashed packages), allowlisted by full image ID. Deployment engines/loom/big-loom.json: the card's vision-mtp preset (4 rows, 262,144 context, MTP 3) with output 32,768 (preset 4,096) and the cross-conversation caches off (prefix + saved sessions; privacy first, as llama.cpp#27148 on big). Active GPU wait (completion_spin_ns) and fixed backing as the card measures. /models/pkg installed by engines/loom/install.sh. Seccomp: engines/seccomp-loom.json = Docker 29.1.3's default + get_mempolicy/mbind/set_mempolicy (default allows them only with CAP_SYS_NICE; without them the first request fails PERMISSION_DENIED, 2026-12-04).",
+      "image": "sha256:88674b20f9e42cb4a892128f9b7c387fa78255e85532e49c8eb52ba697ab7967",
+      "devices": [
+        "/dev/kfd",
+        "/dev/dri"
+      ],
+      "groups": [
+        991,
+        44
+      ],
+      "user": "65534:65534",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "ulimits": [
+        "memlock=-1:-1"
+      ],
+      "volumes": [
+        "/srv/models/loom:/models:ro",
+        "/home/daniel/homelab/engines/loom/big-loom.json:/etc/loom/big-loom.json:ro"
+      ],
+      "args": [
+        "--device=amdgpu://?completion_spin_ns=4294967295",
+        "--pool_backing=fixed",
+        "--listen=0.0.0.0:8080",
+        "--model=/etc/loom/big-loom.json"
+      ],
+      "stop_timeout": 60,
+      "seccomp": "seccomp-loom.json"
     }
   }
 }
