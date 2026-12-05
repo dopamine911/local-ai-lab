@@ -1,0 +1,115 @@
+{
+ "model": "qwen4",
+ "base_url": "http://127.0.0.1:8080/v1/chat/completions",
+ "rounds": [
+  {
+   "round": 1,
+   "codeword_a": "ALPHA-C15ADC21",
+   "codeword_b": "BRAVO-0FE158C0",
+   "a1": {
+    "ttft_s": 4.74,
+    "answer": "ALPHA-C15ADC21",
+    "prompt_tokens": 12129,
+    "cached_tokens": 13,
+    "prompt_n": 12116,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 5.11,
+    "answer": "BRAVO-0FE158C0",
+    "prompt_tokens": 13715,
+    "cached_tokens": 13,
+    "prompt_n": 13702,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 4.54,
+    "answer": "ALPHA-C15ADC21",
+    "prompt_tokens": 12163,
+    "cached_tokens": 13,
+    "prompt_n": 12150,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 2,
+   "codeword_a": "ALPHA-1EF01513",
+   "codeword_b": "BRAVO-228715BC",
+   "a1": {
+    "ttft_s": 4.52,
+    "answer": "ALPHA-1EF01513",
+    "prompt_tokens": 12131,
+    "cached_tokens": 13,
+    "prompt_n": 12118,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 5.07,
+    "answer": "BRAVO-228715BC",
+    "prompt_tokens": 13715,
+    "cached_tokens": 13,
+    "prompt_n": 13702,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 4.55,
+    "answer": "ALPHA-1EF01513",
+    "prompt_tokens": 12167,
+    "cached_tokens": 13,
+    "prompt_n": 12154,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 3,
+   "codeword_a": "ALPHA-F0EF81E7",
+   "codeword_b": "BRAVO-D73A24B7",
+   "a1": {
+    "ttft_s": 4.5,
+    "answer": "ALPHA-F0EF81E7",
+    "prompt_tokens": 12130,
+    "cached_tokens": 13,
+    "prompt_n": 12117,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 5.07,
+    "answer": "BRAVO-D73A24B7",
+    "prompt_tokens": 13715,
+    "cached_tokens": 13,
+    "prompt_n": 13702,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 4.54,
+    "answer": "ALPHA-F0EF81E7",
+    "prompt_tokens": 12165,
+    "cached_tokens": 13,
+    "prompt_n": 12152,
+    "cache_n": 13,
+    "own_codeword": true,
+    "leak": false
+   }
+  }
+ ],
+ "leaks": 0,
+ "median_ttft_a_again_s": 4.54,
+ "median_ttft_a_s": 4.52,
+ "median_prompt_read_a_again": 12152
+}
