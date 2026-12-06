@@ -1,0 +1,3 @@
+{"name":"coder-loom","model":{"path":"/models/pkg-qwen27/model.json","preset":"chat-r9700"},
+ "definition":{"kind":"text","max_tokens":32768,"prefix_cache_capacity":0,"session_cache_capacity":0,
+   "options":{"sampling":{"temperature":1.0,"top_p":0.95,"top_k":20}}}}
