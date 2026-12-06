@@ -156,11 +156,11 @@
       "stop_timeout": 30
     },
     "coder-loom": {
-      "_comment": "AMD Loom (hrx-loom 0.3.0, Apache-2.0 WITH LLVM-exception) serving loom-fun/unsloth-Qwen3.8-27B-UD-Q4_K_XL rev 3939c15 (coder's model, a newer upload of the same file), for plans/loom-zaphod-timeline.md (#72). Test only. Card 2 only: /dev/kfd plus renderD129 (PCI 0b:00.0); the container sees one GPU, so amdgpu://0. Image built on zaphod from engines/loom/Dockerfile (same pinned Python image + hashed packages as marvin), allowlisted by full image ID. Deployment engines/loom/coder-loom.json: the card's chat-r9700 preset (4 rows, 116,736 context, MTP 3) with output 32,768 (preset 4,096), coder's sampling, and the cross-conversation caches off (privacy first, as llama.cpp#27148). Active GPU wait and fixed backing as the card measures. /models/pkg-qwen27 installed by engines/loom/install-zaphod.sh. Seccomp: engines/seccomp-loom.json (NUMA syscalls; see big-loom in engines/marvin.json).",
+      "_comment": "AMD Loom (hrx-loom 0.3.0, Apache-2.0 WITH LLVM-exception) serving loom-fun/unsloth-Qwen3.8-27B-UD-Q4_K_XL rev 3939c15 (coder's model, a newer upload of the same file), for plans/loom-zaphod-timeline.md (#72). Test only. Card 2 = amdgpu://1 (PCI 0b:00.0; amdgpu://0 is card 1, 06:00.0, checked by card memory 2026-12-06). The container needs all of /dev/dri: with only renderD129 Loom stops at start (UNIMPLEMENTED gpu.endpoint_query_info, libamdf status 3). Careful: Loom's fixed pool does not fail on a full card, it pushes other programs' card memory out to system RAM (2026-12-06: on card 1 it moved coder, embed and rerank out; they had to be restarted), so a wrong index would slow coder. Image built on zaphod from engines/loom/Dockerfile (same pinned Python image + hashed packages as marvin), allowlisted by full image ID. Deployment engines/loom/coder-loom.json: the card's chat-r9700 preset (4 rows, 116,736 context, MTP 3) with output 32,768 (preset 4,096), coder's sampling, and the cross-conversation caches off (privacy first, as llama.cpp#27148). Active GPU wait and fixed backing as the card measures. /models/pkg-qwen27 installed by engines/loom/install-zaphod.sh. Seccomp: engines/seccomp-loom.json (NUMA syscalls; see big-loom in engines/marvin.json).",
       "image": "sha256:e234fa72de107f1cf1f332b2e0f64c44fb24e939ab29e62d80da3620d8babc3c",
       "devices": [
         "/dev/kfd",
-        "/dev/dri/renderD129"
+        "/dev/dri"
       ],
       "groups": [
         991,
@@ -179,7 +179,7 @@
         "/home/daniel/homelab/engines/loom/coder-loom.json:/etc/loom/coder-loom.json:ro"
       ],
       "args": [
-        "--device=amdgpu://0?completion_spin_ns=4294967295",
+        "--device=amdgpu://1?completion_spin_ns=4294967295",
         "--pool_backing=fixed",
         "--listen=0.0.0.0:8080",
         "--model=/etc/loom/coder-loom.json"
