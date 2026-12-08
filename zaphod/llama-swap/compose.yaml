@@ -2,7 +2,7 @@ name: llama-swap   # keeps the same Docker stack name whatever the folder is cal
 services:
   llama-swap:
     build: .                            # docker compose build
-    image: llama-swap-zaphod:273-media   # plans/llama-cpp-v1-timeline.md; rollback: :269-media
+    image: llama-swap-zaphod:273-llama111   # llama.cpp v1.1.1, plans/llama-cpp-111-timeline.md (#73); rollback: :273-media
     container_name: llama-swap
     restart: unless-stopped
     ports:

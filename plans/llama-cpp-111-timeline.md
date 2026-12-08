@@ -35,7 +35,7 @@ later: v1.1.0 + v1.1.1).
    models ready, no errors in the log.
 4. After: same as step 2, plus `lab quality coder --full --temperature 0.6` seeds 1-3, `tuning/cache-switch.py coder 3`,
    one image request to `chat`. **Good:** writing and 32K reading each within -2% or better; depth steady; embed cosine
-   >= 0.999 and same rerank order; tool use within 2 points of 273 (96 / 93 / 92) not counting TC-65..69 (they now get
+   >= 0.999 and same rerank order; tool use within 2 points of the current setup on 273 (93 / 93 / 93, 128K q8_0 since #65, plans/coder-context-timeline.md) not counting TC-65..69 (they now get
    400 by design: scored separately); 0 leaks; the image answer is right; grammar-repro: variants with tools + format
    give 400 (expected), the rest OK.
 5. Daniel decides: keep on zaphod (then marvin the same way), or roll back.
@@ -47,3 +47,6 @@ later: v1.1.0 + v1.1.1).
 | 14:23 | Step 1, first build | **Failed** in the existing part: `E: Version '26.0.8-1ubuntu0.3' for 'mesa-vulkan-drivers' was not found` (archive now has 26.2.4 in updates, 26.0.3 in release). The build cache with the old layer had been pruned (weekly prune, host.sh 6g) | |
 | 14:25 | Fix: apt sources → https://snapshot.ubuntu.com/ubuntu/20261116T000000Z (tested: 26.0.8-1ubuntu0.3 is there); ca-certificates from the live archive first. Second build | running | |
 | 14:28 | Step 1: second build done (3 min 15 s), image sha256:644901b0239d | `llama-server --version`: 1.1.1-dev (build 1, commit 1579b02), GNU 13.3.0. Builder: cmake 3.28.3, gcc 13.2.0-7ubuntu1, glslc 2023.8, libvulkan-dev 1.3.275. Both cards listed, no missing libraries. llama-swap, whisper-server, sd-server, audiocpp_server, llama-tts, run.sh byte-identical to `:273-media`. Packages identical (Mesa 26.0.8-1ubuntu0.3) except ca-certificates 20260816 → 20261130 and openssl/libssl3t64 3.5.5-1ubuntu3.7 → 3.8 (pulled from the live archive with ca-certificates; security updates, not in the GPU path) | **Step 1 done** |
+| 14:28 | Step 2, first try | Only `embed-check.py save` ran (vectors saved: 4 x 2,560; rerank 0.929 / 0.00004 / 0.998 / 0.00003); the rest failed on my wrong calls (`lab speed` needs a note; depth.py needs API_KEY, grammar-repro ZAPHOD_KEY) | redo |
+| 14:29-14:38 | Step 2 on 273 (idle 5x OK): `lab speed coder`, `lab speed coder-2`, `tuning/depth.py coder-2 32 56 120`, `tuning/grammar-repro.py coder` | `coder` **54.2 writing / 909.5 reading 32K** (MLflow 5c20e74e); `coder-2` **56.7 / 959.8** (MLflow 102e597e); depth `coder-2` 32K 49.8 / 960.2, 56K 47.1 / 879.5, 120K 38.2 / 711.2 (runs/2026-12-08-1438-depth-coder-2.json); grammar all 8 OK. MLflow runs tagged engine_image 273-media (their config tag b50f8e4 only added the unused image) | **Step 2 done** |
+| 14:40 | Step 3: idle 5x OK (zaphod + marvin); compose image → `:273-llama111`, `docker compose up -d` at 14:40:26 | All 7 usual models ready by 14:40:56; log: only the usual "radv is not a conformant Vulkan implementation" warnings. Running llama-server: 1.1.1-dev commit 1579b02 | **Step 3 done** |
