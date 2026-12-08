@@ -1,0 +1,30 @@
+{
+ "model": "coder-2",
+ "base_url": "http://127.0.0.1:8080/v1/chat/completions",
+ "rows": [
+  {
+   "depth_k": 32,
+   "prompt_tokens": 30352,
+   "ttft_s": 31.6,
+   "reading_tps": 960.2,
+   "tokens_out": 200,
+   "writing_tps": 49.8
+  },
+  {
+   "depth_k": 56,
+   "prompt_tokens": 53666,
+   "ttft_s": 61.0,
+   "reading_tps": 879.5,
+   "tokens_out": 171,
+   "writing_tps": 47.1
+  },
+  {
+   "depth_k": 120,
+   "prompt_tokens": 115283,
+   "ttft_s": 162.1,
+   "reading_tps": 711.2,
+   "tokens_out": 200,
+   "writing_tps": 38.2
+  }
+ ]
+}
