@@ -1,0 +1,49 @@
+# llama.cpp v1.1.1 on zaphod (#73)
+
+Daniel 2026-12-08: "lets update to 1.1.1". Now: llama.cpp v1.0.0 + 48 (e574a17) inside llama-swap image 273, both
+machines (plans/llama-cpp-v1-timeline.md). Target: the official tag v1.1.1 (2026-12-04, commit 1579b02, 570 commits
+later: v1.1.0 + v1.1.1).
+
+## How
+- Built from the official tag in zaphod/llama-swap/Dockerfile (stage `llama111`): only `llama-server` and `llama-bench`
+  change. llama-swap (273), whisper-server, sd-server, audiocpp_server, llama-tts and Mesa 26.0.8 stay the same: one
+  change. Same recipe as llama-swap's own image (Ubuntu 24.04 builder, GCC 13.3.0 like 273's binary, static ggml,
+  GGML_NATIVE off, Vulkan). Not llama-swap's mg-llama.cpp fork (it adds only load progress in /health).
+- New image tag `llama-swap-zaphod:273-llama111`; `:273-media` stays for rollback (compose image line back).
+- zaphod first. marvin only after Daniel decides.
+
+## Checked before (2026-12-08)
+- Every llama-server flag and value in both configs exists unchanged in v1.1.1 (3 new flags only).
+- Behaviour changes: tools + `response_format` together → HTTP 400 (#31862, on purpose). In this repo only test tools
+  send both (tool-eval TC-65..69, grammar-repro); clients outside the repo (Open WebUI, pi, omp, projects) not checked:
+  watch llama-swap's log for 400s after the switch. A `reasoning_effort` level a model does not support → 400 (#32332).
+  Slot scheduling rewritten (#32154) and prompt-cache restore retried after clearing idle slots (#30997): leak test.
+  Tool-call reader reworked (token-aware parsing #29307, qwen3-coder parser): tool-use test.
+- Bugs fixed only after 1.1.1 are already in our current build too, so not new: empty tool parameter swallows the next
+  one (#33752, same rule in e574a17), Vulkan HC_POST_GATE fusion lost (#31028 is in e574a17), Vulkan transfer-queue race
+  (#34002, same setting in both). Server abort after a failed request (#33727, fixed in #33777): not in 1.1.1.
+- Cache leak #27148 still open: `--cache-ram 0 --no-cache-idle-slots` stay.
+- Found while building: Ubuntu replaced Mesa 26.0.8 in resolute-updates with 26.2.4, so the Dockerfile's pin no longer
+  installed (affects any rebuild, marvin's too). Fix: apt reads the archive as of 2026-11-16 (snapshot.ubuntu.com).
+
+## Steps
+1. Build `:273-llama111`. **Good:** `llama-server --version` = commit 1579b02; both cards listed; no missing libraries;
+   installed packages the same as `:273-media`.
+2. Before, on 273 (same day): `lab speed coder`, `lab speed coder-2`, `tuning/depth.py coder-2 32 56 120`,
+   `tuning/embed-check.py save`, `tuning/grammar-repro.py coder`.
+3. Switch: idle check (zaphod + marvin), compose image → `:273-llama111`, `docker compose up -d`. **Good:** all 7 usual
+   models ready, no errors in the log.
+4. After: same as step 2, plus `lab quality coder --full --temperature 0.6` seeds 1-3, `tuning/cache-switch.py coder 3`,
+   one image request to `chat`. **Good:** writing and 32K reading each within -2% or better; depth steady; embed cosine
+   >= 0.999 and same rerank order; tool use within 2 points of 273 (96 / 93 / 92) not counting TC-65..69 (they now get
+   400 by design: scored separately); 0 leaks; the image answer is right; grammar-repro: variants with tools + format
+   give 400 (expected), the rest OK.
+5. Daniel decides: keep on zaphod (then marvin the same way), or roll back.
+
+## Timeline
+| Time (CST) | Action | Result | Status |
+| --- | --- | --- | --- |
+| 2026-12-08 14:05-14:22 | Daniel: "lets update to 1.1.1". Issue #73, branch `llama-111` (from `loom-zaphod`'s HEAD, so the live config does not change). Checks above. Disk 284 GB free, watchdog OK | | Plan |
+| 14:23 | Step 1, first build | **Failed** in the existing part: `E: Version '26.0.8-1ubuntu0.3' for 'mesa-vulkan-drivers' was not found` (archive now has 26.2.4 in updates, 26.0.3 in release). The build cache with the old layer had been pruned (weekly prune, host.sh 6g) | |
+| 14:25 | Fix: apt sources → https://snapshot.ubuntu.com/ubuntu/20261116T000000Z (tested: 26.0.8-1ubuntu0.3 is there); ca-certificates from the live archive first. Second build | running | |
+| 14:28 | Step 1: second build done (3 min 15 s), image sha256:644901b0239d | `llama-server --version`: 1.1.1-dev (build 1, commit 1579b02), GNU 13.3.0. Builder: cmake 3.28.3, gcc 13.2.0-7ubuntu1, glslc 2023.8, libvulkan-dev 1.3.275. Both cards listed, no missing libraries. llama-swap, whisper-server, sd-server, audiocpp_server, llama-tts, run.sh byte-identical to `:273-media`. Packages identical (Mesa 26.0.8-1ubuntu0.3) except ca-certificates 20260816 → 20261130 and openssl/libssl3t64 3.5.5-1ubuntu3.7 → 3.8 (pulled from the live archive with ca-certificates; security updates, not in the GPU path) | **Step 1 done** |
