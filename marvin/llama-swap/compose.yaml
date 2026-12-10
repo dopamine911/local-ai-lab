@@ -4,7 +4,7 @@
 services:
   llama-swap:
     build: .                            # docker compose build
-    image: llama-swap-marvin:273   # plans/llama-cpp-v1-timeline.md; rollback: :269. Mesa 26.2.6 tried 2026-11-09 (:269-mesa262, +1%, rolled back)
+    image: llama-swap-marvin:273-llama111   # llama.cpp v1.1.1, plans/llama-cpp-111-timeline.md (#73); rollback: :273 (llama.cpp e574a17). Mesa 26.2.6 tried 2026-11-09 (:269-mesa262, +1%, rolled back)
     container_name: llama-swap
     restart: unless-stopped
     # Only marvin itself can reach 8080; `tailscale serve` exposes it to the tailnet.
