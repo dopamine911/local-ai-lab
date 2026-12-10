@@ -14,7 +14,7 @@ reading: `lab speed` (medians of 3). Tool use: `lab quality --full --temperature
 | `coder-2` | zaphod card 2, **DaisyRose-27B Q4_K_XL** (RL-tuned Qwen3.8-27B, since 2026-11-30, #68; was Qwen3.8-27B), llama.cpp **v1.1.1** since 2026-12-08 (omp's sub-agents since 11-17, #51), 128K q8_0 context | 56.4 (30K / 54K / 115K: 49.6 / 47.1 / 38.2); v1.1.1 2026-12-08: 58.0 (32K / 56K / 120K: 51.3 / 49.8 / 41.4) | 956.2 (30K / 54K / 115K: 960 / 882 / 711); v1.1.1: 946.1 (947 / 869 / 705) | 96 / 96 / 94 (fair score 93.7 vs `coder` 93.0); Terminal-Bench 18/19 (first try 18/19, 4.4 h) | 2026-11-30 (as test model `daisy`; Qwen3.8-27B the same day: 58.4 / 948.4) |
 | `ornith` | zaphod card 2 | ~90 | 2,433 (llama-bench) | 93 (temp 0 short suite) | 2026-10-28 (older llama.cpp) |
 | `chat-teacher` | zaphod card 2, 4 slots | 148.1 calls/min (4 workers) | | | 2026-11-16 |
-| `big` | marvin, llama.cpp v1.0.0+48, `-ub 2048` (#45) | 45.4 | 477.0 (`-ub 512`: 329.4; depth at 512: 30K / 62K / 123K 360 / 313 / 267) | 92 / 89 / 91 / 93 / 93 / 91 (`-ub 512`: 96 / 91 / 93) | 2026-11-19 (speed, tool use), 11-17 (depth) |
+| `big` | marvin, llama.cpp **v1.1.1** (since 2026-12-10, #73), `-ub 2048` (#45) | 48.5 (32K / 56K / 120K: 47.2 / 44.5 / 43.4) | 473.5 (32K / 56K / 120K: 456 / 434 / 381) | 89 / 89 / 88 (92 / 92 / 89 without the JSON scenarios: tools + format now HTTP 400) | 2026-12-10 (section "llama.cpp v1.0.0 + 48 -> v1.1.1 on marvin"). On v1.0.0+48: 45.4, 477.0 (`-ub 512`: 329.4), tool use 92 / 89 / 91 / 93 / 93 / 91 (2026-11-19) |
 | `chat-teacher` | marvin | 61.7 calls/min (4 workers) | | | 2026-11-17 |
 | `gpt-oss` (test) | zaphod, both cards, 32K | 85.3 | 2,885 | 97 (core 15) | 2026-11-09 (older llama.cpp) |
 | `gpt-oss` (test) | marvin, 128K | 53.4 | 820 | 82 (full) | 2026-11-09 (older llama.cpp) |
@@ -188,6 +188,25 @@ Note 2026-10-29: every marvin speed before 23:28 that day was measured with the 
 Published full runs in the benchmark repo (other people's machines, for reference): Flash-Next UD-IQ4_XS on Strix Halo
 (EngramHalo engine) 16/19; Flash-Next UD-Q4_K_XL on Strix Halo 19/19; Flash-Next UD-Q2_K_XL on 2x R9700 17/19;
 Qwen3.8-27B UD-Q4_K_XL (our `coder` model) on Strix Halo 18/19. A smoke pass shows the setup works; only full runs compare.
+
+## llama.cpp v1.0.0 + 48 -> v1.1.1 on marvin (image 273 -> 273-llama111, 2026-12-10, #73)
+
+Only `llama-server` and `llama-bench` changed (the same v1.1.1 binary as zaphod's). `big`, before/after back to back.
+
+| | v1.0.0 + 48 (e574a17) | v1.1.1 |
+| --- | --- | --- |
+| writing (`lab speed`, 2 runs) | 45.3 / 43.2 tok/s (repeat gap 4.7%) | **48.5 / 48.4 (+9.5%)** |
+| reading 32K | 478.3 / 476.0 | 473.5 / 472.8 (-0.8%) |
+| depth 32K / 56K / 120K, writing | 45.0 / 37.6 / 34.0 | 47.2 / 44.5 / **43.4 (+28%)** |
+| depth 32K / 56K / 120K, reading | 466.0 / 436.6 / 372.8 | 455.6 / 433.6 / 381.1 |
+| tool use, temp 0.6 (raw) | 92 / 89 / 91 / 93 / 93 / 91 (series big-ub2048-v1, 2026-11-19) | 89 / 89 / 88 (series big-llama111-v1) |
+| same without TC-65/66/67/69 | 92 / 88 / 90 / 92 / 92 / 90 (average 90.7) | 92 / 92 / 89 (average 91.0) |
+| leaks: `cache-switch.py` / `leak-parallel.py` (both slots busy at once) | 0 / 0 | 0 / 0 |
+| chat-teacher (pocket-tank prompt_check, 450 calls, 4 workers) | 56.3 calls/min | 55.5 (-1.4%), same checks, 419 of 450 answers identical |
+| `gpt-oss` "17 x 23" | | 391 |
+
+Kept (Daniel 2026-12-10). MLflow speed 9df6afba, 8e04485d (before), cdb406f2, 69bcb27d (after). Rollback:
+`image: llama-swap-marvin:273`. Log: plans/llama-cpp-111-timeline.md.
 
 ## llama.cpp v1.0.0 + 48 -> v1.1.1 on zaphod (image 273-media -> 273-llama111, 2026-12-08, #73)
 
