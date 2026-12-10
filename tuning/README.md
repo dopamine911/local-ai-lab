@@ -175,6 +175,7 @@ Every run's result file is attached to its MLflow run (checked 2026-11-18: speed
 | `instructions/` | Pinned instruction files (skills) for testing |
 | `tbench-skill-patch.py` | Adds skill support to Terminal-Bench's prompt hook |
 | `cache-switch.py` | Switch test and leak check for llama.cpp's prompt cache: conversation A, B, A again with codewords (#10; plans/cache-leak-timeline.md) |
+| `leak-parallel.py` | Leak check with 2 requests at once (4 conversations with codewords, in pairs, then follow-ups in pairs): for 2-slot models like marvin's `big` (#73; plans/llama-cpp-111-timeline.md) |
 | `marvin-log-speeds.py` | Writing speed of real requests on marvin from its llama-swap log: by conversation size, before/after a time cut, alone vs both slots busy, with draft acceptance. Not a controlled test |
 | `grammar-repro.py` | 8 small requests that show llama.cpp's tools + JSON-format bug (#31342); all OK once fixed (plans/grammar-bug-timeline.md) |
 | `kld/` | Fixed code sample, its checksum, and KL results |

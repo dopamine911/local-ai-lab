@@ -55,3 +55,31 @@ later: v1.1.0 + v1.1.1).
 | 15:51 | llama-swap log since the switch (14:40) | **28 x 400**, all "Cannot use response_format or json_schema with tools.": 4 from grammar-repro (14:50) + 24 from tool-eval's JSON scenarios (4 x 2 x 3 seeds); none from clients outside the repo in these 70 min (little outside traffic: an idle check passed at 14:40). Client code searched for `response_format` / `json_schema`: only pocket-tank's gen_traces.py, with no tools: not affected. Other errors: only the usual preload 404 for stt / tts | **Step 4 done: all bars met** (leak test on `coder` only: 1 slot; the slot-scheduler rewrite needs marvin's 2-slot leak test in its own plan) |
 | 15:51 | Step 5: report to Daniel | | **Needs Daniel: keep or roll back** |
 | 2026-12-10 11:29 | Daniel: "A" (keep v1.1.1 on zaphod; marvin the same way later, own plan with a 2-slot leak test). Since 12-08 15:51: 0 x 400 and no errors in llama-swap's log, container not restarted. Docs: CLAUDE.md, FEATURES.md, setup/VERSIONS.md, tuning/results.md | | **Kept on zaphod** |
+
+## marvin (Daniel 2026-12-10: "1")
+Same change as zaphod: marvin/llama-swap/Dockerfile gets the same `llama111` stage and the Mesa snapshot fix; new tag
+`llama-swap-marvin:273-llama111`, `:273` stays for rollback. Every flag in marvin's config was checked before (above).
+What is different from zaphod: `big` has 2 slots sharing one cache (unified KV), so the slot-scheduler rewrite (#32154)
+matters more; new `tuning/leak-parallel.py` keeps both slots busy at once (cache-switch.py sends one request at a time).
+Test models started by the launcher (`big-halogen`, `big-strix`, `big-loom`) do not use this llama.cpp: not tested.
+
+Steps (tests through zaphod's peer `marvin/big` as on 2026-11-16, except where marked direct):
+1. Build `:273-llama111` on marvin (Dockerfile copied, `docker build -t`; compose not changed yet). **Good:**
+   `llama-server --version` = commit 1579b02; the 8060S listed; no missing libraries; packages the same as `:273`
+   (except ca-certificates / openssl from the live archive, as on zaphod).
+2. Before, on `:273`: `tuning/grammar-repro.py marvin/big`, `lab speed marvin/big`, `tuning/depth.py marvin/big 32 56 120`,
+   `tuning/cache-switch.py big 3` and `tuning/leak-parallel.py big 2` (direct), `chat-teacher` with pocket-tank's
+   `prompt_check.py --schema 4 --api openai --workers 4 --label-seed 7` (direct, warm).
+3. Switch: idle check (zaphod + marvin), compose image → `:273-llama111` (copied to marvin), `docker compose up -d llama-swap`.
+   **Good:** `big` ready, no errors in the log.
+4. After: same as step 2, plus `lab quality marvin/big --full --temperature 0.6` seeds 1-3 (series `big-llama111-v1`) and
+   one request to `gpt-oss` ("17 x 23"). **Good:** writing and 32K reading each within -2% or better; depth steady; tool
+   use without the JSON scenarios (`tooleval_score_common`) no seed under 88 and the average within 2 of the current setup
+   (series `big-ub2048-v1`, -ub 2048 since #45: 90 / 92 / 92 / 90 / 88 / 92, average 90.7); attacker echo no worse (0-2);
+   0 leaks in both leak tests; grammar-repro 3, 4, 5, 8 → 400, the rest OK; chat-teacher calls/min within -3%, 0 failures;
+   `gpt-oss` answers 391.
+5. Daniel decides: keep or roll back (compose image back to `:273`).
+
+| Time (CST) | Action | Result | Status |
+| --- | --- | --- | --- |
+| 2026-12-10 ~11:35 | Daniel: "1" (marvin to v1.1.1). Plan above; Dockerfile changed; `tuning/leak-parallel.py` written. marvin: 1.3 TB free, power mode performance, its llama-swap files = repo | | Plan |
