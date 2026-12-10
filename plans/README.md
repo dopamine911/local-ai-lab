@@ -50,6 +50,7 @@ Status words: **active** (work going on), **open** (ideas or steps not started),
 | [housekeeping-52-timeline.md](housekeeping-52-timeline.md) | #52: wrappers removed, lab on marvin, result-file rule, watchdog memory check, memory-sync cron (2026-11-18) |
 | [engine-launcher-timeline.md](engine-launcher-timeline.md) | The engine launcher (option B), built and tested on both machines (2026-11-17) |
 | [llama-cpp-v1-timeline.md](llama-cpp-v1-timeline.md) | llama.cpp 1.0 feature review and the 269 → 273 upgrade on both machines (2026-11-16) |
+| [llama-cpp-111-timeline.md](llama-cpp-111-timeline.md) | llama.cpp v1.1.1 on zaphod, built from the official tag (#73, 2026-12-08): kept; marvin later |
 | [grammar-bug-timeline.md](grammar-bug-timeline.md) | Tools + JSON-format grammar bug: cause found, fixed upstream in 1.0 |
 | [cache-leak-timeline.md](cache-leak-timeline.md) | Prompt-cache conversation leak workaround (`--cache-ram 0 --no-cache-idle-slots`); removal waits on #34 |
 | [gpt-oss-timeline.md](gpt-oss-timeline.md) | gpt-oss-120b on marvin and zaphod (test model) |

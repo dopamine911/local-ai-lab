@@ -10,8 +10,8 @@ reading: `lab speed` (medians of 3). Tool use: `lab quality --full --temperature
 
 | Model | Where | Writing tok/s | Reading 32K tok/s | Tool use (3 seeds) | Measured |
 | --- | --- | ---: | ---: | --- | --- |
-| `coder` | zaphod card 1, llama.cpp v1.0.0+48, 128K q8_0 context (since 2026-11-20; was 64K f16) | 53.6 (30K / 54K / 120K: 45.2 / 43.7 / 36.1) | 904.8 (30K / 54K / 120K: 910 / 831 / 663) | 93 / 93 / 93 | 2026-11-20. 64K f16 the same day: 54.1 (30K / 54K: 48.5 / 46.7), 937.4, tool use 96 / 93 / 92 (11-16). plans/coder-context-timeline.md |
-| `coder-2` | zaphod card 2, **DaisyRose-27B Q4_K_XL** (RL-tuned Qwen3.8-27B, since 2026-11-30, #68; was Qwen3.8-27B), llama.cpp v1.0.0+48 (omp's sub-agents since 11-17, #51), 128K q8_0 context | 56.4 (30K / 54K / 115K: 49.6 / 47.1 / 38.2) | 956.2 (30K / 54K / 115K: 960 / 882 / 711) | 96 / 96 / 94 (fair score 93.7 vs `coder` 93.0); Terminal-Bench 18/19 (first try 18/19, 4.4 h) | 2026-11-30 (as test model `daisy`; Qwen3.8-27B the same day: 58.4 / 948.4) |
+| `coder` | zaphod card 1, llama.cpp **v1.1.1** (since 2026-12-08, #73), 128K q8_0 context (since 2026-11-20; was 64K f16) | 54.9 | 898.6 | 91 / 92 / 91 (94 / 95 / 94 without the JSON scenarios: tools + format now HTTP 400) | 2026-12-08 (section "llama.cpp v1.0.0 + 48 -> v1.1.1"). On v1.0.0+48, 2026-11-20: 53.6 (30K / 54K / 120K: 45.2 / 43.7 / 36.1), 904.8 (30K / 54K / 120K: 910 / 831 / 663), 93 / 93 / 93. 64K f16 the same day: 54.1 (30K / 54K: 48.5 / 46.7), 937.4, tool use 96 / 93 / 92 (11-16). plans/coder-context-timeline.md |
+| `coder-2` | zaphod card 2, **DaisyRose-27B Q4_K_XL** (RL-tuned Qwen3.8-27B, since 2026-11-30, #68; was Qwen3.8-27B), llama.cpp **v1.1.1** since 2026-12-08 (omp's sub-agents since 11-17, #51), 128K q8_0 context | 56.4 (30K / 54K / 115K: 49.6 / 47.1 / 38.2); v1.1.1 2026-12-08: 58.0 (32K / 56K / 120K: 51.3 / 49.8 / 41.4) | 956.2 (30K / 54K / 115K: 960 / 882 / 711); v1.1.1: 946.1 (947 / 869 / 705) | 96 / 96 / 94 (fair score 93.7 vs `coder` 93.0); Terminal-Bench 18/19 (first try 18/19, 4.4 h) | 2026-11-30 (as test model `daisy`; Qwen3.8-27B the same day: 58.4 / 948.4) |
 | `ornith` | zaphod card 2 | ~90 | 2,433 (llama-bench) | 93 (temp 0 short suite) | 2026-10-28 (older llama.cpp) |
 | `chat-teacher` | zaphod card 2, 4 slots | 148.1 calls/min (4 workers) | | | 2026-11-16 |
 | `big` | marvin, llama.cpp v1.0.0+48, `-ub 2048` (#45) | 45.4 | 477.0 (`-ub 512`: 329.4; depth at 512: 30K / 62K / 123K 360 / 313 / 267) | 92 / 89 / 91 / 93 / 93 / 91 (`-ub 512`: 96 / 91 / 93) | 2026-11-19 (speed, tool use), 11-17 (depth) |
@@ -188,6 +188,27 @@ Note 2026-10-29: every marvin speed before 23:28 that day was measured with the 
 Published full runs in the benchmark repo (other people's machines, for reference): Flash-Next UD-IQ4_XS on Strix Halo
 (EngramHalo engine) 16/19; Flash-Next UD-Q4_K_XL on Strix Halo 19/19; Flash-Next UD-Q2_K_XL on 2x R9700 17/19;
 Qwen3.8-27B UD-Q4_K_XL (our `coder` model) on Strix Halo 18/19. A smoke pass shows the setup works; only full runs compare.
+
+## llama.cpp v1.0.0 + 48 -> v1.1.1 on zaphod (image 273-media -> 273-llama111, 2026-12-08, #73)
+
+Only `llama-server` and `llama-bench` changed (v1.1.1, 1579b02, built from the official tag); llama-swap 273, speech
+programs and Mesa 26.0.8 the same. Before/after back to back, same day.
+
+| | v1.0.0 + 48 (e574a17) | v1.1.1 |
+| --- | --- | --- |
+| `coder` writing / reading 32K (`lab speed`) | 54.2 / 909.5 tok/s | 54.9 / 898.6 (+1.3% / -1.2%) |
+| `coder-2` writing / reading 32K | 56.7 / 959.8 | 58.0 / 946.1 (+2.3% / -1.4%) |
+| `coder-2` depth 32K / 56K / 120K, writing | 49.8 / 47.1 / 38.2 | 51.3 / 49.8 / **41.4 (+8.4%)** |
+| `coder` tool use, temp 0.6, seeds 1/2/3 | 93 / 93 / 93 (2026-11-20, series coder-128k-q8-v1) | 91 / 92 / 91 (series coder-llama111-v1) |
+| same without TC-65/66/67/69 (`tooleval_score_common`) | 93 / 93 / 93 | 94 / 95 / 94 |
+| tools + JSON format (TC-65/66/67/69, grammar-repro 3, 4, 5, 8) | all OK | **HTTP 400 by design** (llama.cpp #31862) |
+| TC-62 (CFO email) | pass 3 of 3 | partial 3 of 3: email wording, tool calls the same |
+| TC-45 runaway | 2 of 3 | 1 of 3 |
+| leaks (`cache-switch.py coder 3`) / embed + rerank / image to `chat` | | 0 / same (cosine >= 0.9997) / "Red" |
+
+Kept (Daniel 2026-12-10). Not tested: `chat-teacher` parallel load, a leak test with 2+ slots. MLflow speed 5c20e74e,
+102e597e (before), 637f0ec6, 2ba05f97 (after). Rollback: `image: llama-swap-zaphod:273-media`.
+Log: plans/llama-cpp-111-timeline.md.
 
 ## llama-swap 269 -> 273 on zaphod (llama.cpp b12020 -> v1.0.0 + 48 = e574a17, 2026-11-16)
 
