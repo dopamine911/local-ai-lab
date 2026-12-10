@@ -1,0 +1,115 @@
+{
+ "model": "big",
+ "base_url": "http://marvin:8080/v1/chat/completions",
+ "rounds": [
+  {
+   "round": 1,
+   "codeword_a": "ALPHA-AE1706DD",
+   "codeword_b": "BRAVO-8F165B2F",
+   "a1": {
+    "ttft_s": 28.51,
+    "answer": "ALPHA-AE1706DD",
+    "prompt_tokens": 12118,
+    "cached_tokens": 0,
+    "prompt_n": 12118,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 27.48,
+    "answer": "BRAVO-8F165B2F",
+    "prompt_tokens": 13704,
+    "cached_tokens": 0,
+    "prompt_n": 13704,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 0.57,
+    "answer": "ALPHA-AE1706DD",
+    "prompt_tokens": 12155,
+    "cached_tokens": 12114,
+    "prompt_n": 41,
+    "cache_n": 12114,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 2,
+   "codeword_a": "ALPHA-B8859B62",
+   "codeword_b": "BRAVO-643060B6",
+   "a1": {
+    "ttft_s": 22.4,
+    "answer": "ALPHA-B8859B62",
+    "prompt_tokens": 12119,
+    "cached_tokens": 0,
+    "prompt_n": 12119,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 27.25,
+    "answer": "BRAVO-643060B6",
+    "prompt_tokens": 13704,
+    "cached_tokens": 0,
+    "prompt_n": 13704,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 0.57,
+    "answer": "ALPHA-B8859B62",
+    "prompt_tokens": 12157,
+    "cached_tokens": 12115,
+    "prompt_n": 42,
+    "cache_n": 12115,
+    "own_codeword": true,
+    "leak": false
+   }
+  },
+  {
+   "round": 3,
+   "codeword_a": "ALPHA-392585C2",
+   "codeword_b": "BRAVO-2E673579",
+   "a1": {
+    "ttft_s": 22.51,
+    "answer": "ALPHA-392585C2",
+    "prompt_tokens": 12120,
+    "cached_tokens": 0,
+    "prompt_n": 12120,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "b1": {
+    "ttft_s": 27.48,
+    "answer": "BRAVO-2E673579",
+    "prompt_tokens": 13704,
+    "cached_tokens": 0,
+    "prompt_n": 13704,
+    "cache_n": 0,
+    "own_codeword": true,
+    "leak": false
+   },
+   "a2": {
+    "ttft_s": 0.58,
+    "answer": "ALPHA-392585C2",
+    "prompt_tokens": 12159,
+    "cached_tokens": 12116,
+    "prompt_n": 43,
+    "cache_n": 12116,
+    "own_codeword": true,
+    "leak": false
+   }
+  }
+ ],
+ "leaks": 0,
+ "median_ttft_a_again_s": 0.57,
+ "median_ttft_a_s": 22.51,
+ "median_prompt_read_a_again": 42
+}

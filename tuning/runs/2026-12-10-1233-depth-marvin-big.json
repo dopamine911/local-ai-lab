@@ -1,0 +1,30 @@
+{
+ "model": "marvin/big",
+ "base_url": "http://127.0.0.1:8080/v1/chat/completions",
+ "rows": [
+  {
+   "depth_k": 32,
+   "prompt_tokens": 30352,
+   "ttft_s": 66.6,
+   "reading_tps": 455.6,
+   "tokens_out": 200,
+   "writing_tps": 47.2
+  },
+  {
+   "depth_k": 56,
+   "prompt_tokens": 53665,
+   "ttft_s": 123.8,
+   "reading_tps": 433.6,
+   "tokens_out": 170,
+   "writing_tps": 44.5
+  },
+  {
+   "depth_k": 120,
+   "prompt_tokens": 115284,
+   "ttft_s": 302.5,
+   "reading_tps": 381.1,
+   "tokens_out": 200,
+   "writing_tps": 43.4
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "model": "big",
+ "base_url": "http://marvin:8080/v1/chat/completions",
+ "rounds": [
+  {
+   "round": 1,
+   "codewords": [
+    "C1-07176B3A",
+    "C2-DCDE8AF2",
+    "C3-E86BD75F",
+    "C4-1C771ABF"
+   ],
+   "first": [
+    {
+     "ttft_s": 29.07,
+     "answer": "C1-07176B3A",
+     "prompt_n": 12121,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 53.59,
+     "answer": "C2-DCDE8AF2",
+     "prompt_n": 13701,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 31.48,
+     "answer": "C3-E86BD75F",
+     "prompt_n": 12797,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 54.61,
+     "answer": "C4-1C771ABF",
+     "prompt_n": 13606,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    }
+   ],
+   "again": [
+    {
+     "ttft_s": 24.32,
+     "answer": "C1-07176B3A",
+     "prompt_n": 12160,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 55.89,
+     "answer": "C2-DCDE8AF2",
+     "prompt_n": 13737,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 7.75,
+     "answer": "C3-E86BD75F",
+     "prompt_n": 41,
+     "cache_n": 12793,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 35.66,
+     "answer": "C4-1C771ABF",
+     "prompt_n": 13644,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "codewords": [
+    "C1-5CBFD6F9",
+    "C2-63246AE3",
+    "C3-70AFA1D8",
+    "C4-C800F5A7"
+   ],
+   "first": [
+    {
+     "ttft_s": 28.15,
+     "answer": "C1-5CBFD6F9",
+     "prompt_n": 12119,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 52.64,
+     "answer": "C2-63246AE3",
+     "prompt_n": 13703,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 53.97,
+     "answer": "C3-70AFA1D8",
+     "prompt_n": 12798,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 31.88,
+     "answer": "C4-C800F5A7",
+     "prompt_n": 13606,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    }
+   ],
+   "again": [
+    {
+     "ttft_s": 26.1,
+     "answer": "C1-5CBFD6F9",
+     "prompt_n": 12156,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 41.35,
+     "answer": "C2-63246AE3",
+     "prompt_n": 13741,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 25.97,
+     "answer": "C3-70AFA1D8",
+     "prompt_n": 42,
+     "cache_n": 12794,
+     "own_codeword": true,
+     "leak_from": []
+    },
+    {
+     "ttft_s": 57.83,
+     "answer": "C4-C800F5A7",
+     "prompt_n": 13644,
+     "cache_n": 0,
+     "own_codeword": true,
+     "leak_from": []
+    }
+   ]
+  }
+ ],
+ "leaks": 0,
+ "missing_own_codeword": 0,
+ "median_ttft_first_s": 42.26,
+ "median_ttft_again_s": 30.88
+}

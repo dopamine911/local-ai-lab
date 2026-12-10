@@ -1,0 +1,60 @@
+{
+ "model": "marvin/big",
+ "base_url": "http://127.0.0.1:8080/v1",
+ "short": [
+  {
+   "writing_tps": 43.2,
+   "tokens": 400,
+   "ttft_s": 0.37,
+   "server_reported_tps": 43.22595637428478
+  },
+  {
+   "writing_tps": 43.2,
+   "tokens": 400,
+   "ttft_s": 0.11,
+   "server_reported_tps": 43.224190987225356
+  },
+  {
+   "writing_tps": 43.2,
+   "tokens": 400,
+   "ttft_s": 0.11,
+   "server_reported_tps": 43.22041719509675
+  }
+ ],
+ "long": [
+  {
+   "prompt_tokens": 32498,
+   "reading_tps": 506.5,
+   "ttft_s": 64.2,
+   "server_reported_tps": 506.83136882242536
+  },
+  {
+   "prompt_tokens": 32499,
+   "reading_tps": 432.8,
+   "ttft_s": 75.1,
+   "server_reported_tps": 432.99098458384753
+  },
+  {
+   "prompt_tokens": 32497,
+   "reading_tps": 476.0,
+   "ttft_s": 68.3,
+   "server_reported_tps": 476.28648905657155
+  }
+ ],
+ "speed_write_tps": 43.2,
+ "speed_read_32k_tps": 476.0,
+ "speed_ttft_32k_s": 68.3,
+ "prompt_files": [
+  "argparse.py",
+  "inspect.py",
+  "typing.py",
+  "dataclasses.py",
+  "pathlib/__init__.py",
+  "subprocess.py",
+  "tarfile.py",
+  "zipfile/__init__.py",
+  "logging/__init__.py",
+  "json/decoder.py"
+ ],
+ "python_stdlib": "/usr/lib/python3.14"
+}
