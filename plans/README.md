@@ -23,6 +23,7 @@ Status words: **active** (work going on), **open** (ideas or steps not started),
 ## Waiting or on hold
 | File | What | Status |
 | --- | --- | --- |
+| [xgoduck-amd-timeline.md](xgoduck-amd-timeline.md) | xgoduck_rl robot RL on AMD (Warp HIP port), training on zaphod | in progress |
 | [pocket-tank-pr-draft.md](pocket-tank-pr-draft.md) | PR text for the pocket-tank project, not posted | waiting on Daniel |
 | [teacher-timeline.md](teacher-timeline.md) | Faster pocket-tank trace teacher | paused since 2026-11-10 |
 | [harbor-0.25-notes.md](harbor-0.25-notes.md) | Terminal-Bench runner 0.25 fails in its prompt hook | waiting on upstream (#2) |
