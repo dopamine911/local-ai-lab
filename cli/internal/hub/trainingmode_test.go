@@ -36,19 +36,42 @@ func TestPinnedModels(t *testing.T) {
 
 func TestMemFree(t *testing.T) {
 	cases := []struct {
+		only  string
 		cards []int64
 		avail int64
 		want  bool
 	}{
-		{[]int64{3000, 8192}, 102400, true},
-		{[]int64{3000, 8193}, 102400, false}, // card 2 over 8 GB
-		{[]int64{3000, 3000}, 102399, false}, // marvin under 100 GB
-		{[]int64{-1, 3000}, 110000, false},   // card unreadable
-		{[]int64{3000, 3000}, -1, false},     // marvin unreachable
+		{"", []int64{3000, 8192}, 102400, true},
+		{"", []int64{3000, 8193}, 102400, false}, // card 2 over 8 GB
+		{"", []int64{3000, 3000}, 102399, false}, // marvin under 100 GB
+		{"", []int64{-1, 3000}, 110000, false},   // card unreadable
+		{"", []int64{3000, 3000}, -1, false},     // marvin unreachable
+		{"zaphod", []int64{3000, 3000}, 11000, true},  // --only zaphod: marvin's big may stay loaded
+		{"zaphod", []int64{3000, 9000}, 110000, false}, // --only zaphod: card 2 still counts
+		{"marvin", []int64{30000, 26000}, 102400, true}, // --only marvin: zaphod's cards may stay full
+		{"marvin", []int64{3000, 3000}, -1, false},
 	}
 	for _, c := range cases {
-		if got := memFree(c.cards, c.avail); got != c.want {
-			t.Errorf("memFree(%v, %d) = %v, want %v", c.cards, c.avail, got, c.want)
+		tm := &TrainingMode{Only: c.only}
+		if got := tm.memFree(c.cards, c.avail); got != c.want {
+			t.Errorf("only %q: memFree(%v, %d) = %v, want %v", c.only, c.cards, c.avail, got, c.want)
 		}
+	}
+}
+
+func TestTargets(t *testing.T) {
+	tm := &TrainingMode{Hosts: []LS{{"zaphod", "", ""}, {"marvin", "", ""}}}
+	for only, want := range map[string][]string{"": {"zaphod", "marvin"}, "zaphod": {"zaphod"}, "marvin": {"marvin"}} {
+		tm.Only = only
+		var got []string
+		for _, h := range tm.targets() {
+			got = append(got, h.Name)
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Errorf("only %q: targets %v, want %v", only, got, want)
+		}
+	}
+	if _, err := NewTrainingMode("/nonexistent", "", "", nil, false, "both"); err == nil {
+		t.Error("--only both: want an error")
 	}
 }

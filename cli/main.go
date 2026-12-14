@@ -409,6 +409,7 @@ func imageModeCmd() *cobra.Command {
 
 func trainingModeCmd() *cobra.Command {
 	var dry bool
+	var only string
 	c := &cobra.Command{
 		Use:       "training-mode on|off|status",
 		Short:     "Lend zaphod's two cards and marvin's GPU to model training, or give them back",
@@ -418,6 +419,8 @@ func trainingModeCmd() *cobra.Command {
 			"to them are cut), then waits until zaphod's cards are <= 8 GB used each and marvin has >= 100 GB available.\n" +
 			"The search and speech helpers stay. A training harness checks GET /api/profiles for active == \"training\".\n" +
 			"off: profile off on both; models load again on their next request.\n" +
+			"--only zaphod (or marvin): on/off change that host alone and wait only for its memory (e.g. train on zaphod\n" +
+			"while marvin's big stays up).\n" +
 			"status (default): profile, loaded models and memory per host.\n" +
 			"Don't mix with image-mode (one profile at a time). A llama-swap config reload switches the profile off and\n" +
 			"reloads the preloaded models: run `lab training-mode on` again then.\n" +
@@ -447,7 +450,7 @@ func trainingModeCmd() *cobra.Command {
 			if port == 0 {
 				port = 8080
 			}
-			t, err := hub.NewTrainingMode(config.Expand(env), fmt.Sprintf("http://%s:%d", sshHost, port), sshHost, cards, dry)
+			t, err := hub.NewTrainingMode(config.Expand(env), fmt.Sprintf("http://%s:%d", sshHost, port), sshHost, cards, dry, only)
 			if err != nil {
 				return err
 			}
@@ -465,6 +468,7 @@ func trainingModeCmd() *cobra.Command {
 		},
 	}
 	c.Flags().BoolVar(&dry, "dry-run", false, "show, change nothing (on/off)")
+	c.Flags().StringVar(&only, "only", "", "on/off: change only this host (zaphod or marvin); default both")
 	return c
 }
 

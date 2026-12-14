@@ -9,7 +9,7 @@ PPO (rsl_rl) on mjlab 1.3.0, which simulates thousands of robots at once with Mu
 and PyTorch 2.9.1. README: "You need a CUDA GPU". Policies are exported to ONNX for the real robot.
 
 ## Why AMD is possible now (checked 2026-12-14)
-- AMD-Ecosystem/warp: Warp ported to HIP. Release v1.16.1-amd0 (2026-12-10, commit 633866e7) lists the **Radeon AI PRO
+- AMD-Ecosystem/warp: Warp ported to HIP. Release v1.16.1-amd0 (2026-12-10, commit 27b3dd28) lists the **Radeon AI PRO
   R9700 (gfx1201) as tested** with Warp's full test suite (Ryzen AI Max gfx1151 only on Windows).
 - AMD-Ecosystem/mujoco_warp branch amd-integration: MuJoCo Warp **3.8.1+amd0** (= xgoduck's locked 3.8.1), with HIP
   fixes (early-exit solver, hipGraph, Cholesky, BVH). Latest commit 6b6f5c9a (2026-11-24).
@@ -50,3 +50,4 @@ Stop and ask Daniel if a step fails or a bar is missed. Training mode off after 
 | Time (CST) | Action | Result | Status |
 | --- | --- | --- | --- |
 | 2026-12-14 13:26 | Daniel: add AMD support and train. Checked: repo (155 stars, Apache-2.0, updated 12-12), AMD Warp / MuJoCo Warp forks, mjlab 1.3.0's CUDA-only parts (above). Daniel chose zaphod in training mode. Cloned to ~/xgoduck_rl (a4c78aa). Disk 280 GB free | | Plan |
+| 13:39 | Daniel: B (zaphod-only training mode, marvin's `big` stays). `lab training-mode on|off --only zaphod` (or marvin): changes and waits for that host alone; default unchanged (both). Tests: memory check per host, host list, bad value refused; dry runs: zaphod only unloads zaphod's models and waits only for its cards | tests ok, installed | |

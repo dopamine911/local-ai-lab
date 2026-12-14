@@ -15,6 +15,8 @@ import (
 //   off:    profile off on both hosts; models load again on their next request
 //   status: profile, loaded models and memory per host
 // A training harness checks GET /api/profiles for active == "training" on each host it uses.
+// Only (on/off): "zaphod" or "marvin" changes and waits for that host alone (2026-12-14, #74: xgoduck training on
+// zaphod while marvin's big stays up); empty = both. status always shows both.
 // A llama-swap config reload switches the profile off (and reloads the preloaded models): run `on` again then.
 
 const (
@@ -29,9 +31,26 @@ type TrainingMode struct {
 	CardPCIs  []string // zaphod card 1, card 2
 	MarvinSSH string
 	DryRun    bool
+	Only      string // "", "zaphod" or "marvin": the host(s) on/off change and wait for
 }
 
-func NewTrainingMode(lsEnv, marvinURL, marvinSSH string, cardPCIs []string, dryRun bool) (*TrainingMode, error) {
+func (t *TrainingMode) uses(host string) bool { return t.Only == "" || t.Only == host }
+
+// targets: the hosts on/off change.
+func (t *TrainingMode) targets() []LS {
+	var hs []LS
+	for _, h := range t.Hosts {
+		if t.uses(h.Name) {
+			hs = append(hs, h)
+		}
+	}
+	return hs
+}
+
+func NewTrainingMode(lsEnv, marvinURL, marvinSSH string, cardPCIs []string, dryRun bool, only string) (*TrainingMode, error) {
+	if only != "" && only != "zaphod" && only != "marvin" {
+		return nil, fmt.Errorf("--only: zaphod or marvin, not %q", only)
+	}
 	zk, err := EnvValue(lsEnv, "ZAPHOD_KEY")
 	if err != nil {
 		return nil, err
@@ -45,6 +64,7 @@ func NewTrainingMode(lsEnv, marvinURL, marvinSSH string, cardPCIs []string, dryR
 		CardPCIs:  cardPCIs,
 		MarvinSSH: marvinSSH,
 		DryRun:    dryRun,
+		Only:      only,
 	}, nil
 }
 
@@ -79,13 +99,15 @@ func readMB(path string) int64 {
 	return n / 1048576
 }
 
-func memFree(cards []int64, avail int64) bool {
-	for _, c := range cards {
-		if c < 0 || c > cardMaxUsedMB {
-			return false
+func (t *TrainingMode) memFree(cards []int64, avail int64) bool {
+	if t.uses("zaphod") {
+		for _, c := range cards {
+			if c < 0 || c > cardMaxUsedMB {
+				return false
+			}
 		}
 	}
-	return avail >= marvinMinAvailMB
+	return !t.uses("marvin") || avail >= marvinMinAvailMB
 }
 
 func gb(mb int64) string {
@@ -110,8 +132,9 @@ func (t *TrainingMode) printMemory(cards []int64, avail int64) {
 
 func (t *TrainingMode) On() error {
 	// Read every host's pins first: if the profile is missing anywhere, change nothing.
-	pins := make([][]string, len(t.Hosts))
-	for i, h := range t.Hosts {
+	hosts := t.targets()
+	pins := make([][]string, len(hosts))
+	for i, h := range hosts {
 		ms, err := h.PinnedModels(TrainingProfile)
 		if err != nil {
 			return fmt.Errorf("%w; nothing changed", err)
@@ -119,14 +142,21 @@ func (t *TrainingMode) On() error {
 		pins[i] = ms
 	}
 	if t.DryRun {
-		for i, h := range t.Hosts {
+		for i, h := range hosts {
 			fmt.Printf("would: %s: set profile %s; unload %s\n", h.Name, TrainingProfile, strings.Join(pins[i], " "))
 		}
-		fmt.Println("would: wait up to 3 min for zaphod cards <= 8 GB used and marvin >= 100 GB available")
+		var want []string
+		if t.uses("zaphod") {
+			want = append(want, "zaphod cards <= 8 GB used")
+		}
+		if t.uses("marvin") {
+			want = append(want, "marvin >= 100 GB available")
+		}
+		fmt.Printf("would: wait up to 3 min for %s\n", strings.Join(want, " and "))
 		return nil
 	}
 	var failed []string
-	for i, h := range t.Hosts {
+	for i, h := range hosts {
 		if prev, err := h.ActiveProfile(); err == nil && prev != "none" && prev != TrainingProfile {
 			fmt.Printf("%s: replacing profile %s (only one can be active)\n", h.Name, prev)
 		}
@@ -143,20 +173,20 @@ func (t *TrainingMode) On() error {
 	fmt.Print("waiting for the memory to be free")
 	deadline := time.Now().Add(trainingWaitLimit)
 	cards, avail := t.memory()
-	for !memFree(cards, avail) && time.Now().Before(deadline) {
+	for !t.memFree(cards, avail) && time.Now().Before(deadline) {
 		fmt.Print(".")
 		time.Sleep(3 * time.Second)
 		cards, avail = t.memory()
 	}
 	fmt.Println()
 	t.printMemory(cards, avail)
-	if ms, err := t.Hosts[0].Running(); err == nil {
+	if ms, err := t.Hosts[0].Running(); err == nil && t.uses("zaphod") {
 		fmt.Printf("zaphod still loaded: %s\n", list(ms))
 	}
 	if len(failed) > 0 {
 		return fmt.Errorf("profile not set on %s", strings.Join(failed, ", "))
 	}
-	if !memFree(cards, avail) {
+	if !t.memFree(cards, avail) {
 		return fmt.Errorf("memory not free after %s: see `lab training-mode status`", trainingWaitLimit)
 	}
 	fmt.Println("training mode on: memory free")
@@ -165,11 +195,15 @@ func (t *TrainingMode) On() error {
 
 func (t *TrainingMode) Off() error {
 	if t.DryRun {
-		fmt.Println("would: set profile none on zaphod and marvin")
+		var names []string
+		for _, h := range t.targets() {
+			names = append(names, h.Name)
+		}
+		fmt.Printf("would: set profile none on %s\n", strings.Join(names, " and "))
 		return nil
 	}
 	var failed []string
-	for _, h := range t.Hosts {
+	for _, h := range t.targets() {
 		prev, _ := h.ActiveProfile()
 		if prev != "none" && prev != TrainingProfile && prev != "?" {
 			fmt.Printf("%s: profile is %s, not %s: left as it is\n", h.Name, prev, TrainingProfile)

@@ -8,6 +8,8 @@ on: llama-swap profile "training" on zaphod and marvin, every model it pins unlo
 to them are cut), then waits until zaphod's cards are <= 8 GB used each and marvin has >= 100 GB available.
 The search and speech helpers stay. A training harness checks GET /api/profiles for active == "training".
 off: profile off on both; models load again on their next request.
+--only zaphod (or marvin): on/off change that host alone and wait only for its memory (e.g. train on zaphod
+while marvin's big stays up).
 status (default): profile, loaded models and memory per host.
 Don't mix with image-mode (one profile at a time). A llama-swap config reload switches the profile off and
 reloads the preloaded models: run `lab training-mode on` again then.
@@ -24,6 +26,7 @@ lab training-mode on|off|status [flags]
 Options:
 
 ```
-      --dry-run   show, change nothing (on/off)
+      --dry-run       show, change nothing (on/off)
+      --only string   on/off: change only this host (zaphod or marvin); default both
 ```
 
