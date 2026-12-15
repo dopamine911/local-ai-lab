@@ -49,3 +49,4 @@ Stop and ask Daniel if a step fails.
 | Time (CST) | Action | Result | Status |
 | --- | --- | --- | --- |
 | 2026-12-15 12:22 | Plan written (issue #75) after the xgoduck finding; path checked in sysfs (above); boot: legacy BIOS, GRUB on the SSD, fstab by UUID/LVM id | | open: step 1 (Daniel) |
+| 12:27 | Step 1 (Daniel, sudo lspci) | chipset downstream port 03:04.0 **`AtomicOpsCap: Routing-`**; CPU root port 00:01.2 `AtomicOpsCap: Routing+ 32bit+ 64bit+ 128bitCAS-`. Cause confirmed: the B550 chipset does not route PCIe atomics | **step 1 done** |
