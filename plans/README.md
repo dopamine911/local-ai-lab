@@ -9,6 +9,7 @@ Status words: **active** (work going on), **open** (ideas or steps not started),
 | File | What | Status |
 | --- | --- | --- |
 | [engines-and-frontend.md](engines-and-frontend.md) | Other inference engines through the launcher, one place to manage them | active: launcher on both machines, Halogen and Radiance tested; panel done (#64, closed 2026-11-19); Gufo, DS4, NPU, ROCm (#16) later |
+| [zaphod-m2-swap-timeline.md](zaphod-m2-swap-timeline.md) | Card 1's OCuLink adapter to the CPU M.2 slot (PCIe atomics for ROCm/MuJoCo Warp, PCIe 4.0) | open: confirm with lspci (Daniel), swap after StandUp training |
 | [halogen-timeline.md](halogen-timeline.md) | Halogen Flash vs `big` on marvin | tested (incl. Terminal-Bench 17/19); daily use is Daniel's decision |
 | [loom-timeline.md](loom-timeline.md) | AMD Loom (hrx-loom 0.3.0) vs `big` on marvin: test model `big-loom` through the engine launcher (#71) | kept as a test model 2026-12-05 (Daniel): writing 50.1 / reading 32K 1,735 (`big` 45.5 / 479), 120K 51.9 / 1,541; tool use 91/93/91 (ignores `response_format`); 0 leaks; Terminal-Bench 18/19 in 5.22 h (`big` 18/19 in 5.37 h) |
 | [radiance-timeline.md](radiance-timeline.md) | Radiance on zaphod's two R9700s | tested 2026-11-17 (incl. Terminal-Bench 17/19 in 3.05 h); next step is Daniel's decision |
