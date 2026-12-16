@@ -22,8 +22,10 @@ and PyTorch 2.9.1. README: "You need a CUDA GPU". Policies are exported to ONNX 
 - Not used: Genesis port (Macmachi/microduck-rl-genesis, other simulator), Warp on CPU (too slow).
 
 ## Where
-- Code: `~/xgoduck_rl` (clone of LuwuDynamics/xgoduck_rl at a4c78aa), branch `amd-rocm`: `docker/rocm/Dockerfile`,
-  the graph-check change, README section. Offered upstream only if Daniel says so.
+- Code: `~/xgoduck_rl` (clone of LuwuDynamics/xgoduck_rl at a4c78aa), branch `amd-rocm`, pushed to Daniel's fork
+  **github.com/dopamine911/xgoduck_rl** (branch `amd-rocm`, remote `dopamine911`; 2026-12-16): docker/rocm/ (images,
+  train.sh, tools, README.md), BAM friction fix, mjlab #945 backport, Rough terrain fix. A PR upstream only if Daniel
+  says so.
 - Runs: in a container on zaphod (`/dev/kfd` + the card), logs in `~/xgoduck_rl/logs/` (ignored by its git).
 - GPU: zaphod, training mode (`lab training-mode on` frees both cards; it also unloads marvin's `big`: see step 3).
 
@@ -118,3 +120,4 @@ Stop and ask Daniel if a step fails or a bar is missed. Training mode off after 
 | 09:34-09:39 | 10 x 4 run: 4.8 s per iteration, but card memory **+1.2 GB a minute** (20.7 → 25.3 GB, iterations 33-80): a leak as well. Stopped 09:39 | leak | |
 | 09:40-09:52 | `docker/rocm/mem_probe.py` (new; random actions, no learning): torch flat (16 MiB), **Warp memory pool +765 MiB per 240 env steps**. `docker/rocm/leak_probe.py` (new; creation stacks of live Warp arrays): all 765 MiB from `set_const_0` (mujoco_warp io.py 2652-2752: 6 temporaries of 0.5 MiB per call; mjlab calls set_const on every reset because the COM is randomised at respawn). Kept alive by the perf branch's **launch cache** (warp_util.py `_LAUNCH_CACHE`, up to 8,192 recorded launches holding their arrays). Random terrain resets far more often than flat/ordered, so it now grows every step. `MJW_LAUNCH_CACHE=0`: pool flat at 3,460 MiB over 1,200 steps; flat walking 32,809 steps/s (vs 33,166, -1%), 1.9 GB less memory. train.sh sets it for every task | **leak fixed** (a bug in AMD's unmerged branch; worth reporting) | |
 | 09:54-10:04 | **Velocity-Rough restarted 09:54** (random terrain 10 x 4, launch cache off): iteration 100 at 10:04, 4.9 s per iteration, card 2 17.4 GB. Watcher: log errors, container, memory > 31.5 GB, iteration 1,500 | running | |
+| 10:15-10:21 | AMD-Ecosystem/mujoco_warp has issues turned off (Daniel noticed); AMD-Ecosystem/warp has them; PRs open on both. Daniel: "create a fork of xgoduck_rl on dopamine911 and push our changes there". Before pushing: 18 commits a4c78aa..amd-rocm, 25 files, gitleaks clean, author dopamine911@pm.me, no logs/checkpoints/videos tracked; one comment naming Daniel made neutral; new docker/rocm/README.md (stack, speed steps, fixes, known issues in AMD's forks) + one line in README. `gh repo fork` created the fork but not the remote; remote `dopamine911` (ssh) added, **pushed `amd-rocm` (6f616b8)**, remote = local | github.com/dopamine911/xgoduck_rl | done |
