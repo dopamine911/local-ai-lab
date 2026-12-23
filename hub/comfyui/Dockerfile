@@ -1,7 +1,7 @@
 # ComfyUI for zaphod's R9700s (RDNA4, gfx1201), built from official pieces:
 #   ComfyUI release tag + PyTorch's ROCm wheels (they bundle the ROCm runtime; nothing ROCm on the host).
 # Image tag: comfyui-zaphod:<COMFYUI_VERSION>-torch<TORCH>-rocm<ROCM>
-FROM python:3.13.18-slim-trixie@sha256:ae14d4ce8771606477a81446e7ef429edd6762305fc50c84507c1041fa8285d1
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 
 ARG COMFYUI_VERSION=v0.45.0
 ARG TORCH=2.15.0
