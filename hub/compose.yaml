@@ -124,7 +124,7 @@ services:
   # Monitoring agent for zaphod. Starts only with:  docker compose --profile agent up -d
   # Fill BESZEL_KEY in .env first (README step 7).
   beszel-agent:
-    image: henrygd/beszel-agent:0.21.1-alpine@sha256:4100e26f7b5e6ab89e73699b2366417795f5046ab36bc452daf1f105766b40a0
+    image: henrygd/beszel-agent:0.22.0-alpine@sha256:9664731258e15bc6f7b40d876b6326ae8dac638c028afca4575e898b9bde5bef
     container_name: beszel-agent
     restart: unless-stopped
     network_mode: host
