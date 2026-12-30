@@ -94,8 +94,8 @@ on zaphod). Every agent has its own token and its own list of allowed tools; set
 
 | Tool | What | Who may use it |
 | --- | --- | --- |
-| `search` | Web search via our SearXNG, and reading public pages (refuses home-network and Tailscale addresses) | Open WebUI, Claude Code |
-| `browser` | Headless Chromium (Playwright MCP) on an internal network, out only through a filtering proxy that refuses home-network, Tailscale and Docker addresses (`docker exec browser-proxy tail /var/log/squid/access.log` shows what it blocked) | Open WebUI, Claude Code |
+| `search` | Web search via our SearXNG, and reading public pages (refuses home-network and Tailscale addresses) | Open WebUI, Enso, Claude Code |
+| `browser` | Headless Chromium (Playwright MCP) on an internal network, out only through a filtering proxy that refuses home-network, Tailscale and Docker addresses (`docker exec browser-proxy tail /var/log/squid/access.log` shows what it blocked) | Open WebUI, Enso, Claude Code |
 | `memory` | Search the lab's own notes (LocalRecall over the Markdown in this repo and a private one); read-only | Enso, Claude Code |
 | `recall` | Short memories shared by all agents (Mnemosyne): remember, recall, mark wrong or confirmed | Enso, Claude Code |
 
